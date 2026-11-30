@@ -51,6 +51,7 @@ tauri-build = { workspace = true, features = ["codegen"] }
 
 [target.'cfg(target_os = "linux")'.dependencies]
 tauri-plugin-updater = { workspace = true, optional = true }
+zbus = { workspace = true }
 
 [target."cfg(windows)".dependencies.windows]
 workspace = true

@@ -204,15 +204,48 @@ pub async fn highlight_in_folder<R: Runtime>(
 
 #[tauri::command]
 pub async fn open_path<R: Runtime>(app: tauri::AppHandle<R>, path: PathBuf) {
-    tauri::async_runtime::spawn_blocking(move || {
-        if let Err(e) =
-            app.opener().open_path(path.to_string_lossy(), None::<&str>)
-        {
-            tracing::error!("Failed to open path: {}", e);
+    if let Err(e) = open_in_file_manager(&app, &path).await {
+        tracing::error!("Failed to open path: {}", e);
+    }
+}
+
+pub async fn open_in_file_manager<R: Runtime>(
+    app: &tauri::AppHandle<R>,
+    path: &Path,
+) -> Result<(), tauri_plugin_opener::Error> {
+    #[cfg(target_os = "linux")]
+    if path.is_dir() {
+        match show_folder_in_file_manager(path).await {
+            Ok(()) => return Ok(()),
+            Err(e) => tracing::warn!(
+                "File manager D-Bus service unavailable, falling back to xdg-open: {}",
+                e
+            ),
         }
-    })
-    .await
-    .ok();
+    }
+    app.opener().open_path(path.to_string_lossy(), None::<&str>)
+}
+
+#[cfg(target_os = "linux")]
+async fn show_folder_in_file_manager(path: &Path) -> zbus::Result<()> {
+    let uri = Url::from_file_path(path).map_err(|()| {
+        zbus::Error::Failure(format!(
+            "Cannot convert {} to a file URI",
+            path.display()
+        ))
+    })?;
+    let connection = zbus::Connection::session().await?;
+    let proxy = zbus::Proxy::new(
+        &connection,
+        "org.freedesktop.FileManager1",
+        "/org/freedesktop/FileManager1",
+        "org.freedesktop.FileManager1",
+    )
+    .await?;
+    proxy
+        .call_method("ShowFolders", &(vec![uri.as_str()], ""))
+        .await?;
+    Ok(())
 }
 
 #[tauri::command]
