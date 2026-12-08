@@ -16,22 +16,15 @@ pub struct Settings {
     pub locale: String,
     pub default_page: DefaultPage,
     pub collapsed_navigation: bool,
-    pub hide_nametag_skins_page: bool,
     pub advanced_rendering: bool,
     pub native_decorations: bool,
     pub toggle_sidebar: bool,
-    pub sync_theme_across_devices: bool,
-    pub sync_behavior_across_devices: bool,
-    #[serde(default = "default_true")]
-    pub sync_features_across_devices: bool,
     #[serde(default = "default_true")]
     pub show_files_tab_in_instances: bool,
     #[serde(default = "default_true")]
     pub show_worlds_tab_in_instances: bool,
     #[serde(default)]
     pub show_screenshots_tab_in_instances: bool,
-    #[serde(default = "default_true")]
-    pub show_skin_selector_in_sidebar: bool,
 
     #[serde(default = "default_true")]
     pub show_jump_in: bool,
@@ -41,20 +34,6 @@ pub struct Settings {
     pub hide_installed_modpacks: bool,
     #[serde(default = "default_true")]
     pub advanced_filters_collapsed: bool,
-    #[serde(default)]
-    pub dismissed_photosensitivity_filter_warning: bool,
-    #[serde(default)]
-    pub friends_active_collapsed: bool,
-    #[serde(default)]
-    pub friends_online_collapsed: bool,
-    #[serde(default = "default_true")]
-    pub friends_offline_collapsed: bool,
-    #[serde(default = "default_true")]
-    pub friends_pending_collapsed: bool,
-
-    pub telemetry: bool,
-    pub discord_rpc: bool,
-    pub personalized_ads: bool,
 
     pub extra_launch_args: Vec<String>,
     pub custom_env_vars: Vec<(String, String)>,
@@ -99,12 +78,7 @@ pub enum FeatureFlag {
     ProjectBackground,
     ServerRamAsBytesAlwaysOn,
     AlwaysShowAppControls,
-    ShowSyncInstancesUpdateModal,
-    PrideFundraiser,
-    ServersInApp,
-    ServerProjectQa,
     I18nDebug,
-    LocalhostSignIn,
 }
 
 impl Settings {
@@ -117,26 +91,20 @@ impl Settings {
             "
             SELECT
                 max_concurrent_writes, max_concurrent_downloads,
-                theme, locale, default_page, collapsed_navigation, hide_nametag_skins_page, advanced_rendering, native_decorations,
-                discord_rpc, developer_mode, telemetry, personalized_ads,
+                theme, locale, default_page, collapsed_navigation, advanced_rendering, native_decorations,
+                developer_mode,
                 json(extra_launch_args) extra_launch_args, json(custom_env_vars) custom_env_vars,
                 mc_memory_max, mc_force_fullscreen, mc_game_resolution_x, mc_game_resolution_y, hide_on_process_start,
                 hook_pre_launch, hook_wrapper, hook_post_exit,
                 custom_dir, prev_custom_dir, migrated, json(feature_flags) feature_flags, toggle_sidebar,
                 skipped_update, pending_update_toast_for_version, auto_download_updates,
-				sync_theme_across_devices, sync_behavior_across_devices, sync_features_across_devices,
 				show_files_tab_in_instances, show_worlds_tab_in_instances,
-				show_screenshots_tab_in_instances, show_skin_selector_in_sidebar,
+				show_screenshots_tab_in_instances,
 				refocus_on_game_close, compact_instance_cards, show_play_time, warn_on_unknown_modpacks, skip_non_essential_warnings,
 				show_jump_in,
 				always_show_copy_details,
 				hide_installed_modpacks,
 				advanced_filters_collapsed,
-				dismissed_photosensitivity_filter_warning,
-				friends_active_collapsed,
-				friends_online_collapsed,
-				friends_offline_collapsed,
-				friends_pending_collapsed,
                 version
             FROM settings
             "
@@ -151,7 +119,6 @@ impl Settings {
             locale: res.locale,
             default_page: DefaultPage::from_string(&res.default_page),
             collapsed_navigation: res.collapsed_navigation == 1,
-            hide_nametag_skins_page: res.hide_nametag_skins_page == 1,
             advanced_rendering: res.advanced_rendering == 1,
             native_decorations: res.native_decorations == 1,
             toggle_sidebar: res.toggle_sidebar == 1,
@@ -159,17 +126,7 @@ impl Settings {
             always_show_copy_details: res.always_show_copy_details == 1,
             hide_installed_modpacks: res.hide_installed_modpacks == 1,
             advanced_filters_collapsed: res.advanced_filters_collapsed == 1,
-            dismissed_photosensitivity_filter_warning: res
-                .dismissed_photosensitivity_filter_warning
-                == 1,
-            friends_active_collapsed: res.friends_active_collapsed == 1,
-            friends_online_collapsed: res.friends_online_collapsed == 1,
-            friends_offline_collapsed: res.friends_offline_collapsed == 1,
-            friends_pending_collapsed: res.friends_pending_collapsed == 1,
-            telemetry: res.telemetry == 1,
-            discord_rpc: res.discord_rpc == 1,
             developer_mode: res.developer_mode == 1,
-            personalized_ads: res.personalized_ads == 1,
             extra_launch_args: res
                 .extra_launch_args
                 .as_ref()
@@ -211,15 +168,10 @@ impl Settings {
             pending_update_toast_for_version: res
                 .pending_update_toast_for_version,
             auto_download_updates: res.auto_download_updates.map(|x| x == 1),
-            sync_theme_across_devices: res.sync_theme_across_devices == 1,
-            sync_behavior_across_devices: res.sync_behavior_across_devices == 1,
-            sync_features_across_devices: res.sync_features_across_devices == 1,
             show_files_tab_in_instances: res.show_files_tab_in_instances == 1,
             show_worlds_tab_in_instances: res.show_worlds_tab_in_instances == 1,
             show_screenshots_tab_in_instances: res
                 .show_screenshots_tab_in_instances
-                == 1,
-            show_skin_selector_in_sidebar: res.show_skin_selector_in_sidebar
                 == 1,
             version: res.version as usize,
         })
@@ -244,66 +196,44 @@ impl Settings {
             SET
                 max_concurrent_writes = $1,
                 max_concurrent_downloads = $2,
-
                 theme = $3,
                 locale = $4,
                 default_page = $5,
                 collapsed_navigation = $6,
                 advanced_rendering = $7,
                 native_decorations = $8,
-
-                discord_rpc = $9,
-                developer_mode = $10,
-                telemetry = $11,
-                personalized_ads = $12,
-
-                extra_launch_args = jsonb($13),
-                custom_env_vars = jsonb($14),
-                mc_memory_max = $15,
-                mc_force_fullscreen = $16,
-                mc_game_resolution_x = $17,
-                mc_game_resolution_y = $18,
-                hide_on_process_start = $19,
-
-                hook_pre_launch = $20,
-                hook_wrapper = $21,
-                hook_post_exit = $22,
-
-                custom_dir = $23,
-                prev_custom_dir = $24,
-                migrated = $25,
-
-                toggle_sidebar = $26,
-                feature_flags = $27,
-                hide_nametag_skins_page = $28,
-
-                skipped_update = $29,
-                pending_update_toast_for_version = $30,
-                auto_download_updates = $31,
-
-                sync_theme_across_devices = $32,
-                sync_behavior_across_devices = $33,
-				sync_features_across_devices = $34,
-				show_files_tab_in_instances = $35,
-				show_worlds_tab_in_instances = $36,
-				show_screenshots_tab_in_instances = $37,
-				show_skin_selector_in_sidebar = $38,
-
-				version = $39,
-				refocus_on_game_close = $40,
-				compact_instance_cards = $41,
-				show_play_time = $42,
-				warn_on_unknown_modpacks = $43,
-				skip_non_essential_warnings = $44,
-				show_jump_in = $45,
-				always_show_copy_details = $46,
-				hide_installed_modpacks = $47,
-				advanced_filters_collapsed = $48,
-				dismissed_photosensitivity_filter_warning = $49,
-				friends_active_collapsed = $50,
-				friends_online_collapsed = $51,
-				friends_offline_collapsed = $52,
-				friends_pending_collapsed = $53
+                developer_mode = $9,
+                extra_launch_args = jsonb($10),
+                custom_env_vars = jsonb($11),
+                mc_memory_max = $12,
+                mc_force_fullscreen = $13,
+                mc_game_resolution_x = $14,
+                mc_game_resolution_y = $15,
+                hide_on_process_start = $16,
+                hook_pre_launch = $17,
+                hook_wrapper = $18,
+                hook_post_exit = $19,
+                custom_dir = $20,
+                prev_custom_dir = $21,
+                migrated = $22,
+                toggle_sidebar = $23,
+                feature_flags = $24,
+                skipped_update = $25,
+                pending_update_toast_for_version = $26,
+                auto_download_updates = $27,
+                show_files_tab_in_instances = $28,
+                show_worlds_tab_in_instances = $29,
+                show_screenshots_tab_in_instances = $30,
+                version = $31,
+                refocus_on_game_close = $32,
+                compact_instance_cards = $33,
+                show_play_time = $34,
+                warn_on_unknown_modpacks = $35,
+                skip_non_essential_warnings = $36,
+                show_jump_in = $37,
+                always_show_copy_details = $38,
+                hide_installed_modpacks = $39,
+                advanced_filters_collapsed = $40
             ",
             max_concurrent_writes,
             max_concurrent_downloads,
@@ -313,10 +243,7 @@ impl Settings {
             self.collapsed_navigation,
             self.advanced_rendering,
             self.native_decorations,
-            self.discord_rpc,
             self.developer_mode,
-            self.telemetry,
-            self.personalized_ads,
             extra_launch_args,
             custom_env_vars,
             self.memory.maximum,
@@ -332,17 +259,12 @@ impl Settings {
             self.migrated,
             self.toggle_sidebar,
             feature_flags,
-            self.hide_nametag_skins_page,
             self.skipped_update,
             self.pending_update_toast_for_version,
             self.auto_download_updates,
-            self.sync_theme_across_devices,
-            self.sync_behavior_across_devices,
-            self.sync_features_across_devices,
             self.show_files_tab_in_instances,
             self.show_worlds_tab_in_instances,
             self.show_screenshots_tab_in_instances,
-            self.show_skin_selector_in_sidebar,
             version,
             self.refocus_on_game_close,
             self.compact_instance_cards,
@@ -353,11 +275,6 @@ impl Settings {
             self.always_show_copy_details,
             self.hide_installed_modpacks,
             self.advanced_filters_collapsed,
-            self.dismissed_photosensitivity_filter_warning,
-            self.friends_active_collapsed,
-            self.friends_online_collapsed,
-            self.friends_offline_collapsed,
-            self.friends_pending_collapsed,
         )
         .execute(exec)
         .await?;

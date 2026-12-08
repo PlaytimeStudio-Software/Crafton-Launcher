@@ -5,7 +5,7 @@ import { computed, ref, watch } from 'vue'
 import { defineMessages, useVIntl } from '#ui/composables/i18n'
 import { commonProjectTypeCategoryMessages, normalizeProjectType } from '#ui/utils/common-messages'
 
-import type { ClientWarningType, ContentItem, ContentWarningType } from '../types'
+import type { ClientWarningType, ContentItem } from '../types'
 
 const CLIENT_ONLY_ENVIRONMENTS = new Set(['client_only', 'singleplayer_only'])
 
@@ -21,14 +21,6 @@ export function getClientWarningType(
 	if (item.pack_client_depends) return 'depends'
 	if (showEnvironmentWarnings && isClientOnlyEnvironment(item.environment)) return 'environment'
 	return null
-}
-
-export function getContentWarningType(
-	item: ContentItem,
-	showEnvironmentWarnings = false,
-): ContentWarningType | null {
-	if (!item.enabledFor) return getClientWarningType(item, showEnvironmentWarnings)
-	return item.enabledFor.warningKind ?? null
 }
 
 export interface ContentFilterOption {
@@ -105,7 +97,7 @@ export function useContentFilters(items: Ref<ContentItem[]>, config?: ContentFil
 		if (
 			config?.showWarningsFilter &&
 			(items.value.some(
-				(item) => getContentWarningType(item, config.showEnvironmentWarnings) !== null,
+				(item) => getClientWarningType(item, config.showEnvironmentWarnings) !== null,
 			) ||
 				(config.retainSelectedWarnings?.value && selectedFilters.value.includes('warnings')))
 		) {
@@ -179,7 +171,7 @@ export function useContentFilters(items: Ref<ContentItem[]>, config?: ContentFil
 				if (filter === 'disabled' && item.enabled) return false
 				if (
 					filter === 'warnings' &&
-					getContentWarningType(item, config?.showEnvironmentWarnings) === null
+					getClientWarningType(item, config?.showEnvironmentWarnings) === null
 				)
 					return false
 			}

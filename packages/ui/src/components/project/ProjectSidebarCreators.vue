@@ -1,5 +1,5 @@
 <template>
-	<div class="flex flex-col gap-3">
+	<div v-if="loading || sortedMembers.length > 0" class="flex flex-col gap-3">
 		<h2 class="text-lg font-semibold m-0">{{ formatMessage(messages.title) }}</h2>
 		<div class="flex flex-col gap-3 font-semibold">
 			<template v-if="loading">
@@ -11,29 +11,7 @@
 					</div>
 				</div>
 			</template>
-			<template v-else-if="isEmpty">
-				<span class="text-red"> Error: Project has no members. This shouldn't happen. </span>
-			</template>
 			<template v-else>
-				<template v-if="organization">
-					<AutoLink
-						class="flex gap-2 items-center w-fit text-primary leading-[1.2] group"
-						:to="orgLink?.(organization.slug)"
-						:target="linkTarget ?? null"
-					>
-						<Avatar :src="organization.icon_url" :alt="organization.name" size="32px" />
-						<div class="flex flex-col flex-nowrap justify-center">
-							<span class="group-hover:underline font-medium">
-								{{ organization.name }}
-							</span>
-							<span class="text-sm font-normal text-secondary flex items-center gap-1"
-								><OrganizationIcon /> {{ formatMessage(messages.organization) }}</span
-							>
-							<slot name="organization-details" :organization="organization" />
-						</div>
-					</AutoLink>
-					<hr v-if="sortedMembers.length > 0" class="w-full border-button-border my-0.5" />
-				</template>
 				<AutoLink
 					v-for="member in sortedMembers"
 					:key="`member-${member.id}`"
@@ -61,7 +39,7 @@
 	</div>
 </template>
 <script setup lang="ts">
-import { CrownIcon, ExternalIcon, OrganizationIcon } from '@crafton/assets'
+import { CrownIcon, ExternalIcon } from '@crafton/assets'
 import { computed } from 'vue'
 
 import { defineMessages, useVIntl } from '../../composables/i18n'
@@ -83,16 +61,7 @@ type TeamMember = {
 }
 
 const props = defineProps<{
-	organization?: {
-		id: string
-		slug: string
-		name: string
-		icon_url: string
-		avatar_url: string
-		members: TeamMember[]
-	} | null
 	members: TeamMember[]
-	orgLink?: (slug: string) => string
 	userLink?: (username: string) => string
 	linkTarget?: string
 	userLinkTarget?: string | null
@@ -109,13 +78,7 @@ const sortedMembers = computed(() => {
 	const acceptedMembers = (props.members ?? []).filter(
 		(x) => x.accepted === undefined || x.accepted,
 	)
-	const owner = acceptedMembers.find((x) =>
-		props.organization
-			? props.organization.members.some(
-					(orgMember) => orgMember.user.id === x.user.id && orgMember.is_owner,
-				)
-			: x.is_owner,
-	)
+	const owner = acceptedMembers.find((x) => x.is_owner)
 
 	const rest = acceptedMembers.filter((x) => !owner || x.user.id !== owner.user.id) || []
 
@@ -130,8 +93,6 @@ const sortedMembers = computed(() => {
 	return owner ? [owner, ...rest] : rest
 })
 
-const isEmpty = computed(() => !props.organization && sortedMembers.value.length === 0)
-
 const messages = defineMessages({
 	title: {
 		id: 'project.about.creators.title',
@@ -140,10 +101,6 @@ const messages = defineMessages({
 	owner: {
 		id: 'project.about.creators.owner',
 		defaultMessage: 'Project owner',
-	},
-	organization: {
-		id: 'project.about.creators.organization',
-		defaultMessage: 'Organization',
 	},
 })
 </script>

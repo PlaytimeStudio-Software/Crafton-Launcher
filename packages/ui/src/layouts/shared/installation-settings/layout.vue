@@ -578,8 +578,7 @@ const messages = defineMessages({
 					{{ formatMessage(commonMessages.installationInfoTitle) }}
 				</span>
 				<div
-					class="flex flex-col gap-2.5 rounded-[20px] border border-solid border-surface-5 p-4"
-					:class="ctx.isApp ? 'bg-surface-3' : 'bg-surface-2'"
+					class="flex flex-col gap-2.5 rounded-[20px] border border-solid border-surface-5 p-4 bg-surface-3"
 				>
 					<div
 						v-for="row in ctx.installationInfo.value"
@@ -605,8 +604,7 @@ const messages = defineMessages({
 					</span>
 					<div
 						v-if="ctx.modpack.value"
-						class="flex items-center gap-2.5 rounded-[20px] border border-solid border-surface-5 p-3"
-						:class="ctx.isApp ? 'bg-surface-3' : 'bg-surface-2'"
+						class="flex items-center gap-2.5 rounded-[20px] border border-solid border-surface-5 p-3 bg-surface-3"
 					>
 						<AutoLink
 							:to="ctx.modpack.value.link"
@@ -966,8 +964,7 @@ const messages = defineMessages({
 						{{ formatMessage(commonMessages.installationInfoTitle) }}
 					</span>
 					<div
-						class="flex flex-col gap-2.5 rounded-[20px] border border-solid border-surface-5 p-4"
-						:class="ctx.isApp ? 'bg-surface-3' : 'bg-surface-2'"
+						class="flex flex-col gap-2.5 rounded-[20px] border border-solid border-surface-5 p-4 bg-surface-3"
 					>
 						<div
 							v-for="row in ctx.installationInfo.value"
@@ -1039,7 +1036,6 @@ const messages = defineMessages({
 				:current-game-version="ctx.updaterModalProps.value.currentGameVersion"
 				:current-loader="ctx.updaterModalProps.value.currentLoader"
 				:current-version-id="ctx.updaterModalProps.value.currentVersionId"
-				:is-app="ctx.isApp"
 				project-type="modpack"
 				:project-icon-url="ctx.updaterModalProps.value.projectIconUrl"
 				:project-name="ctx.updaterModalProps.value.projectName"

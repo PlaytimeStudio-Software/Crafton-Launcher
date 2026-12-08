@@ -28,18 +28,13 @@ import {
 	normalizeProjectType,
 } from '#ui/utils/common-messages'
 
-import { getClientWarningType, getContentWarningType } from '../../composables/content-filtering'
+import { getClientWarningType } from '../../composables/content-filtering'
 import { type ContentSortMode, useContentSort } from '../../composables/content-sort'
 import {
 	type ContentMetadataFilterValue,
 	useContentMetadataFilters,
 } from '../../composables/use-content-metadata-filters'
-import type {
-	ContentCardProject,
-	ContentCardTableItem,
-	ContentItem,
-	ContentSide,
-} from '../../types'
+import type { ContentCardProject, ContentCardTableItem, ContentItem } from '../../types'
 import ContentCardTable from '../ContentCardTable.vue'
 import ContentSelectionBar from '../ContentSelectionBar.vue'
 import ContentSortMenu from '../ContentSortMenu.vue'
@@ -53,7 +48,6 @@ interface Props {
 	sourceName?: string
 	sourceIconUrl?: string
 	enableToggle?: boolean
-	enableEnabledFor?: boolean
 	actionDisabled?: boolean
 	actionDisabledTooltip?: string | null
 	getOverflowOptions?: (item: ContentItem) => ButtonMenuOption[]
@@ -72,7 +66,6 @@ const props = withDefaults(defineProps<Props>(), {
 	sourceName: undefined,
 	sourceIconUrl: undefined,
 	enableToggle: false,
-	enableEnabledFor: false,
 	actionDisabled: false,
 	actionDisabledTooltip: undefined,
 	getOverflowOptions: undefined,
@@ -85,7 +78,6 @@ const props = withDefaults(defineProps<Props>(), {
 
 const emit = defineEmits<{
 	'update:enabled': [item: ContentItem, value: boolean]
-	'update:enabled-for': [item: ContentItem, side: ContentSide, value: boolean]
 	'bulk:enable': [items: ContentItem[]]
 	'bulk:disable': [items: ContentItem[]]
 	hide: []
@@ -166,7 +158,6 @@ const selectedFilters = ref<string[]>([])
 const { sortMode, sortedItems, hasDateAdded, resetSortMode } = useContentSort(items)
 const { selectedMetadataFilters, metadataFilterCategories, applyMetadataFilters } =
 	useContentMetadataFilters(items, undefined, {
-		showEnabledFor: props.enableEnabledFor,
 		showEnvironmentWarnings: props.showEnvironmentWarnings,
 		showUpdates: false,
 	})
@@ -225,7 +216,7 @@ const filterOptions = computed(() => {
 
 	if (
 		applyMetadataFilters(items.value).some(
-			(item) => getContentWarningType(item, props.showEnvironmentWarnings) !== null,
+			(item) => getClientWarningType(item, props.showEnvironmentWarnings) !== null,
 		)
 	) {
 		options.push({ id: 'warnings', label: formatMessage(messages.warnings) })
@@ -252,7 +243,7 @@ function matchesSelectedFilters(item: ContentItem) {
 		return false
 	if (hasEnabledFilter !== hasDisabledFilter && Boolean(item.enabled) !== hasEnabledFilter)
 		return false
-	if (hasWarningsFilter && getContentWarningType(item, props.showEnvironmentWarnings) === null)
+	if (hasWarningsFilter && getClientWarningType(item, props.showEnvironmentWarnings) === null)
 		return false
 	return true
 }
@@ -320,19 +311,15 @@ const tableItems = computed<ContentCardTableItem[]>(() =>
 				item.source_kind === 'modrinth_modpack' ||
 				item.source_kind === 'imported_modpack'),
 		overrideFile: props.overrideFiles && isExternalItem(item) && !item.external_url,
-		...(props.enableToggle || props.enableEnabledFor ? { enabled: item.enabled } : {}),
-		...(props.enableEnabledFor ? { enabledFor: item.enabledFor } : {}),
+		...(props.enableToggle ? { enabled: item.enabled } : {}),
 		synced: !!item.synced_pack,
 		syncUpdatePending: item.synced_pack?.update_pending,
 		locked: item.locked,
 		installing: item.installing === true,
 		toggleDisabled: props.actionDisabled,
 		toggleDisabledTooltip: props.actionDisabled ? props.actionDisabledTooltip : undefined,
-		isClientOnly:
-			!props.enableEnabledFor && getClientWarningType(item, props.showEnvironmentWarnings) !== null,
-		clientWarning: props.enableEnabledFor
-			? null
-			: getClientWarningType(item, props.showEnvironmentWarnings),
+		isClientOnly: getClientWarningType(item, props.showEnvironmentWarnings) !== null,
+		clientWarning: getClientWarningType(item, props.showEnvironmentWarnings),
 		disabled:
 			props.actionDisabled || disabledIds.value.has(item.file_name) || item.installing === true,
 		disabledTooltip: props.actionDisabled
@@ -374,9 +361,7 @@ const externalUrls = computed(() => {
 	return urls
 })
 const hasExternalSlicerUrls = computed(() => Object.keys(externalSlicerUrls.value).length > 0)
-const showTableActions = computed(
-	() => props.enableToggle || props.enableEnabledFor || hasExternalSlicerUrls.value,
-)
+const showTableActions = computed(() => props.enableToggle || hasExternalSlicerUrls.value)
 
 function getTypeIcon(type: string) {
 	switch (type) {
@@ -401,13 +386,6 @@ function handleEnabledChange(id: string, value: boolean) {
 	const item = items.value.find((item) => item.id === id)
 	if (!item) return
 	emit('update:enabled', item, value)
-}
-
-function handleEnabledForChange(id: string, side: ContentSide, value: boolean) {
-	if (props.actionDisabled || !props.enableEnabledFor) return
-	const item = items.value.find((item) => item.id === id)
-	if (!item) return
-	emit('update:enabled-for', item, side, value)
 }
 
 function bulkEnable() {
@@ -524,12 +502,8 @@ defineExpose({ show, showLoading, hide, getState, restore, updateItem, setItems 
 <template>
 	<NewModal
 		ref="modal"
-		:max-width="
-			props.enableEnabledFor ? 'min(1080px, calc(95vw - 4rem))' : 'min(928px, calc(95vw - 10rem))'
-		"
-		:width="
-			props.enableEnabledFor ? 'min(1080px, calc(95vw - 4rem))' : 'min(928px, calc(95vw - 10rem))'
-		"
+		max-width="min(928px, calc(95vw - 10rem))"
+		width="min(928px, calc(95vw - 10rem))"
 		:on-hide="handleHide"
 		no-padding
 	>
@@ -653,15 +627,13 @@ defineExpose({ show, showLoading, hide, getState, restore, updateItem, setItems 
 								]
 							"
 							:show-version="showVersion"
-							:show-enabled-for-column="props.enableEnabledFor"
 							hide-delete
 							flat
 							v-on="
-								props.enableToggle || props.enableEnabledFor
+								props.enableToggle
 									? { 'update:enabled': (id: string, val: boolean) => handleEnabledChange(id, val) }
 									: {}
 							"
-							@update:enabled-for="handleEnabledForChange"
 						>
 							<template #itemButtonsRight="{ item }">
 								<ButtonLink

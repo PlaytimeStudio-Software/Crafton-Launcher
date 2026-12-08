@@ -35,7 +35,6 @@ pub fn init<R: tauri::Runtime>() -> tauri::plugin::TauriPlugin<R> {
             instance_get_projects,
             instance_get_installed_project_ids,
             instance_get_install_candidates,
-            instance_content,
             instance_get_content_items,
             instance_sync_content_files,
             instance_refresh_content_updates,
@@ -479,14 +478,6 @@ pub async fn instance_get_install_candidates(
         targets,
     )
     .await?)
-}
-
-#[tauri::command]
-pub async fn instance_content(
-    instance_id: &str,
-    cache_behaviour: Option<CacheBehaviour>,
-) -> Result<Vec<ContentItem>> {
-    instance_get_content_items(instance_id, cache_behaviour).await
 }
 
 #[tauri::command]

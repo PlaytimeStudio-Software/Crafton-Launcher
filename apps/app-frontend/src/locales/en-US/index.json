@@ -165,7 +165,7 @@
 		"message": "Hide right sidebar"
 	},
 	"app.appearance-settings.unknown-pack-warning.description": {
-		"message": "Show a safety warning before installing a modpack file (.mrpack) from an unknown source."
+		"message": "Show a safety warning before installing a modpack file from an unknown source."
 	},
 	"app.appearance-settings.unknown-pack-warning.title": {
 		"message": "Warn me before installing unknown modpacks"
@@ -209,8 +209,8 @@
 	"app.browse.back-to-instance": {
 		"message": "Back to instance"
 	},
-	"app.browse.discover-project-type": {
-		"message": "Discover {projectType}"
+	"app.browse.browse-project-type": {
+		"message": "Browse {projectType}"
 	},
 	"app.browse.hide-installed-modpacks": {
 		"message": "Hide already installed"
@@ -1016,11 +1016,17 @@
 	"app.library.title": {
 		"message": "Library"
 	},
+	"app.nav.browse": {
+		"message": "Browse"
+	},
 	"app.nav.create-new-instance": {
 		"message": "Create new instance"
 	},
 	"app.nav.home": {
 		"message": "Home"
+	},
+	"app.nav.main": {
+		"message": "Main navigation"
 	},
 	"app.nav.screenshots": {
 		"message": "Screenshots"
@@ -1034,8 +1040,11 @@
 	"app.navigation.home": {
 		"message": "Home"
 	},
-	"app.navigation.next-image": {
-		"message": "Next image"
+	"app.navigation.library": {
+		"message": "Library"
+	},
+	"app.navigation.show-account-panel": {
+		"message": "Show account panel"
 	},
 	"app.notification.warning": {
 		"message": "Warning"
@@ -1349,6 +1358,9 @@
 	"app.settings.java-installations.location.title": {
 		"message": "Java {version, number} location"
 	},
+	"app.settings.license": {
+		"message": "GPL-3.0 license"
+	},
 	"app.settings.operating-system.macos": {
 		"message": "macOS"
 	},
@@ -1460,6 +1472,9 @@
 	"app.settings.sidebar.label.system": {
 		"message": "System"
 	},
+	"app.settings.source-code": {
+		"message": "Source code"
+	},
 	"app.settings.tabs.appearance": {
 		"message": "Appearance"
 	},
@@ -1493,11 +1508,11 @@
 	"app.settings.troubleshooting.clear-cache.confirm.title": {
 		"message": "Clear the app cache?"
 	},
+	"app.sidebar.hide-panel": {
+		"message": "Hide this panel"
+	},
 	"app.sidebar.playing-as": {
 		"message": "Playing as"
-	},
-	"app.skins.title": {
-		"message": "Skin selector"
 	},
 	"app.synced-content.change.disable-description": {
 		"message": "Disable it across all synced instances, or only in this instance. Disabling it only here will turn on overrides for this instance."
@@ -2104,11 +2119,5 @@
 	},
 	"settings.sidebar.label.display": {
 		"message": "Display"
-	},
-	"app.settings.license": {
-		"message": "GPL-3.0 license"
-	},
-	"app.settings.source-code": {
-		"message": "Source code"
 	}
 }

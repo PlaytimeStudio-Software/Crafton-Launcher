@@ -48,7 +48,6 @@ import ContentDependencyWarningModal from './components/modals/ContentDependency
 import {
 	type ContentMetadataFilterValue,
 	getClientWarningType,
-	getContentWarningType,
 	useBulkOperation,
 	useChangingItems,
 	useContentFilters,
@@ -192,14 +191,13 @@ const { selectedFilters, filterOptions, toggleFilter, applyFilters } = useConten
 
 const { selectedMetadataFilters, metadataFilterCategories, applyMetadataFilters } =
 	useContentMetadataFilters(ctx.items, ctx.filterPersistKey, {
-		showEnabledFor: !!ctx.setEnabledFor,
 		showEnvironmentWarnings: ctx.showEnvironmentWarnings,
 	})
 
 const visibleFilterOptions = computed(() => {
 	const metadataMatches = applyMetadataFilters(ctx.items.value)
 	const warningMatches = metadataMatches.filter(
-		(item) => getContentWarningType(item, ctx.showEnvironmentWarnings) !== null,
+		(item) => getClientWarningType(item, ctx.showEnvironmentWarnings) !== null,
 	)
 	const availableTypes = new Set(
 		(selectedFilters.value.includes('warnings') ? warningMatches : metadataMatches).map((item) =>
@@ -358,9 +356,7 @@ const tableItems = computed<ContentCardTableItem[]>(() => {
 		const mutationPending =
 			ctx.disableWhileMutating !== false && (isChanging(id) || isBulkOperating.value)
 		const locked = base.locked ?? item.locked ?? false
-		const clientWarning = base.enabledFor
-			? null
-			: getClientWarningType(item, ctx.showEnvironmentWarnings)
+		const clientWarning = getClientWarningType(item, ctx.showEnvironmentWarnings)
 		return {
 			...base,
 			id,
@@ -766,15 +762,6 @@ function handleSwitchVersionById(id: string) {
 	if (item && !item.locked) {
 		ctx.switchVersion?.(item)
 	}
-}
-
-async function handleSetEnabledForById(id: string, side: 'server' | 'player', enabled: boolean) {
-	if (ctx.isBusy.value || !ctx.setEnabledFor) return
-	const item = ctx.items.value.find((candidate) => getItemId(candidate) === id)
-	if (!item) return
-
-	retainedRowIds.value.add(id)
-	await ctx.setEnabledFor(item, side, enabled)
 }
 
 const queryClient = useQueryClient()
@@ -1198,9 +1185,7 @@ const confirmUnlinkModal = ref<InstanceType<typeof ConfirmUnlinkModal>>()
 							:items="tableItems"
 							:highlighted-item-id="highlightedItemId"
 							:show-selection="true"
-							:show-enabled-for-column="!!ctx.setEnabledFor"
 							@update:enabled="handleToggleEnabledById"
-							@update:enabled-for="handleSetEnabledForById"
 							@delete="handleDeleteById"
 							@update="handleUpdateById"
 							@switch-version="handleSwitchVersionById"

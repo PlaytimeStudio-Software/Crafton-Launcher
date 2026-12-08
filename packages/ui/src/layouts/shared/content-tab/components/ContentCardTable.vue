@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import { ChevronDownIcon, ChevronUpIcon, InfoIcon } from '@crafton/assets'
+import { ChevronDownIcon, ChevronUpIcon } from '@crafton/assets'
 import { useElementSize } from '@vueuse/core'
 import { computed, getCurrentInstance, ref, toRef, watch } from 'vue'
 
 import Checkbox from '#ui/components/base/Checkbox.vue'
-import { defineMessages, useVIntl } from '#ui/composables/i18n'
+import { useVIntl } from '#ui/composables/i18n'
 import { useStickyObserver } from '#ui/composables/sticky-observer'
 import { useVirtualScroll } from '#ui/composables/virtual-scroll'
 import { commonMessages } from '#ui/utils/common-messages'
@@ -15,21 +15,8 @@ import type {
 	ContentCardTableSortDirection,
 } from '../types'
 import ContentCardItem from './ContentCardItem.vue'
-import ContentEnabledFor from './ContentEnabledFor.vue'
 
 const { formatMessage } = useVIntl()
-
-const messages = defineMessages({
-	enabledFor: {
-		id: 'content.enabled-for.label',
-		defaultMessage: 'Enabled for',
-	},
-	enabledForDescription: {
-		id: 'content.enabled-for.description',
-		defaultMessage:
-			'Choose where this content is enabled. Use the Actions toggle to enable or disable it entirely.',
-	},
-})
 
 interface Props {
 	items: ContentCardTableItem[]
@@ -44,7 +31,6 @@ interface Props {
 	flat?: boolean
 	showItemActions?: boolean
 	showVersion?: boolean
-	showEnabledForColumn?: boolean
 	getAdditionalActionWidths?: (item: ContentCardTableItem) => number[]
 }
 
@@ -59,7 +45,6 @@ const props = withDefaults(defineProps<Props>(), {
 	flat: false,
 	showItemActions: false,
 	showVersion: true,
-	showEnabledForColumn: false,
 	getAdditionalActionWidths: () => [],
 })
 
@@ -70,7 +55,6 @@ const selectedIds = defineModel<string[]>('selectedIds', { default: () => [] })
 
 const emit = defineEmits<{
 	'update:enabled': [id: string, value: boolean]
-	'update:enabled-for': [id: string, side: 'server' | 'player', value: boolean]
 	delete: [id: string, event: MouseEvent]
 	update: [id: string]
 	switchVersion: [id: string]
@@ -87,13 +71,7 @@ const hasSwitchVersionListener = computed(
 const hasEnabledListener = computed(
 	() => typeof instance?.vnode.props?.['onUpdate:enabled'] === 'function',
 )
-const hasEnabledForColumn = computed(
-	() => props.showEnabledForColumn || props.items.some((item) => item.enabledFor !== undefined),
-)
-
-const enabledForMeasureRef = ref<HTMLElement | null>(null)
 const actionsLabelRef = ref<HTMLElement | null>(null)
-const { width: enabledForWidth } = useElementSize(enabledForMeasureRef)
 const { width: actionsLabelWidth } = useElementSize(actionsLabelRef)
 
 const hasAnyActions = computed(() => {
@@ -151,7 +129,6 @@ function getItemListeners(id: string) {
 const tableRef = ref<HTMLElement | null>(null)
 const { width: tableWidth } = useElementSize(tableRef)
 const controlColumns = computed(() => [
-	...(hasEnabledForColumn.value ? [Math.ceil(enabledForWidth.value)] : []),
 	...(hasAnyActions.value ? [Math.ceil(actionsWidth.value)] : []),
 ])
 const layout = computed(() => {
@@ -169,16 +146,12 @@ const layout = computed(() => {
 const separateVersion = computed(() => props.showVersion && layout.value === 'wide')
 const stacked = computed(() => layout.value === 'stacked' || layout.value === 'narrow')
 const contentColumnStyles = computed(() => {
-	const controls = controlColumns.value.map((width) => `${width}px`)
 	let columns: string[]
-	if (layout.value === 'narrow') {
+	if (stacked.value) {
 		columns = ['minmax(0, 1fr)']
-	} else if (stacked.value) {
-		columns = controls.length > 1 ? [controls[0], 'minmax(0, 1fr)'] : ['minmax(0, 1fr)']
 	} else {
 		columns = [
 			'minmax(0, 1.2fr)',
-			...(hasEnabledForColumn.value ? [`minmax(${controls[0]}, 0.4fr)`] : []),
 			...(separateVersion.value ? ['minmax(0, 1fr)'] : []),
 			...(hasAnyActions.value ? [`${Math.ceil(actionsWidth.value)}px`] : []),
 		]
@@ -295,20 +268,6 @@ function handleSort(column: ContentCardTableSortColumn) {
 		:style="contentColumnStyles"
 	>
 		<div aria-hidden="true" inert class="pointer-events-none invisible absolute left-0 top-0 w-max">
-			<div
-				v-if="hasEnabledForColumn"
-				ref="enabledForMeasureRef"
-				class="flex w-max flex-col items-start"
-			>
-				<span class="flex items-center gap-1.5 whitespace-nowrap font-semibold">
-					{{ formatMessage(messages.enabledFor) }}
-					<InfoIcon class="size-4 shrink-0" />
-				</span>
-				<ContentEnabledFor
-					:model-value="{ server: false, player: false, locked: false }"
-					reserve-status-space
-				/>
-			</div>
 			<span v-if="hasAnyActions" ref="actionsLabelRef" class="block w-max font-semibold">
 				{{ formatMessage(commonMessages.actionsLabel) }}
 			</span>
@@ -356,21 +315,6 @@ function handleSort(column: ContentCardTableSortColumn) {
 				<span v-else role="columnheader" class="font-semibold text-secondary">{{
 					formatMessage(commonMessages.projectLabel)
 				}}</span>
-			</div>
-
-			<div
-				v-if="hasEnabledForColumn"
-				role="columnheader"
-				class="flex min-w-0 items-center gap-1.5 whitespace-nowrap font-semibold text-secondary"
-			>
-				<span>{{ formatMessage(messages.enabledFor) }}</span>
-				<span
-					v-tooltip="formatMessage(messages.enabledForDescription)"
-					class="inline-flex size-4 cursor-help items-center justify-center"
-					tabindex="0"
-				>
-					<InfoIcon class="size-4" />
-				</span>
 			</div>
 
 			<div v-if="separateVersion" class="min-w-0">
@@ -426,7 +370,6 @@ function handleSort(column: ContentCardTableSortColumn) {
 					:version="item.version"
 					:show-version="showVersion"
 					:table-layout="layout"
-					:enabled-for-column="hasEnabledForColumn"
 					:version-link="item.versionLink"
 					:owner="item.owner"
 					:source="item.source"
@@ -449,7 +392,6 @@ function handleSort(column: ContentCardTableSortColumn) {
 					:toggle-disabled="item.toggleDisabled"
 					:toggle-disabled-tooltip="item.toggleDisabledTooltip"
 					:hide-toggle="item.hideToggle"
-					:enabled-for="item.enabledFor"
 					:embedded-icon="item.embeddedIcon"
 					:show-checkbox="showSelection"
 					:hide-delete="hideDelete || item.hideDelete"
@@ -472,7 +414,6 @@ function handleSort(column: ContentCardTableSortColumn) {
 							toggleItemSelection(item.id, val ?? false, visibleRange.start + idx, event)
 					"
 					@update:enabled="(val) => emit('update:enabled', item.id, val)"
-					@update:enabled-for="(side, val) => emit('update:enabled-for', item.id, side, val)"
 					v-on="getItemListeners(item.id)"
 				>
 					<template #title-badges>
@@ -504,7 +445,6 @@ function handleSort(column: ContentCardTableSortColumn) {
 				:version="item.version"
 				:show-version="showVersion"
 				:table-layout="layout"
-				:enabled-for-column="hasEnabledForColumn"
 				:version-link="item.versionLink"
 				:owner="item.owner"
 				:source="item.source"
@@ -527,7 +467,6 @@ function handleSort(column: ContentCardTableSortColumn) {
 				:toggle-disabled="item.toggleDisabled"
 				:toggle-disabled-tooltip="item.toggleDisabledTooltip"
 				:hide-toggle="item.hideToggle"
-				:enabled-for="item.enabledFor"
 				:embedded-icon="item.embeddedIcon"
 				:show-checkbox="showSelection"
 				:hide-delete="hideDelete || item.hideDelete"
@@ -545,7 +484,6 @@ function handleSort(column: ContentCardTableSortColumn) {
 				]"
 				@select="(val, event) => toggleItemSelection(item.id, val ?? false, index, event)"
 				@update:enabled="(val) => emit('update:enabled', item.id, val)"
-				@update:enabled-for="(side, val) => emit('update:enabled-for', item.id, side, val)"
 				v-on="getItemListeners(item.id)"
 			>
 				<template #title-badges>

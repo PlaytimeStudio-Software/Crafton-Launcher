@@ -32,10 +32,10 @@ async function installFromFile() {
 		const location = { type: 'fromFile', path: picked } as const
 		const preview = await install_get_modpack_preview(location)
 		if (preview.unknownFile || (preview.externalFilesInModpack?.length ?? 0) > 0) {
-			// Packs with files from outside Modrinth need the review step in the creation window.
+			// Packs with unverified files need the review step in the creation window.
 			addNotification({
 				title: 'Check this pack first',
-				text: 'It contains files from outside Modrinth. Use Create Instance, then Upload modpack, to review them before installing.',
+				text: 'It contains files from unverified sources. Use Create Instance, then Upload modpack, to review them before installing.',
 				type: 'warning',
 			})
 			return

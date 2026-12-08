@@ -171,7 +171,6 @@ fn main() {
                         "process_get_all",
                         "process_get_by_instance_id",
                         "process_kill",
-                        "process_wait_for",
                     ])
                     .default_permission(
                         DefaultPermissionRule::AllowAllCommands,
@@ -187,7 +186,6 @@ fn main() {
                         "instance_get_projects",
                         "instance_get_installed_project_ids",
                         "instance_get_install_candidates",
-                        "instance_content",
                         "instance_get_content_items",
                         "instance_sync_content_files",
                         "instance_refresh_content_updates",

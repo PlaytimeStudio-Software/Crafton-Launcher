@@ -15,17 +15,6 @@ export function isSyncedPackTypeAvailable(projectType: ContentItem['project_type
 	)
 }
 
-export interface PackSyncPreview {
-	pack: ContentItem
-	instances: {
-		instance_id: string
-		name: string
-		game_version: string
-		compatible: boolean
-		participating: boolean
-	}[]
-}
-
 export const syncedPackKeys = {
 	all: ['synced-packs'] as const,
 	list: (type: SyncedPackType) => ['synced-packs', 'list', type] as const,
@@ -47,13 +36,6 @@ export async function list_synced_packs(projectType: SyncedPackType): Promise<Co
 	return adaptContentItems(items).map((item) => ({ ...item, external: !item.project }))
 }
 
-export function get_pack_sync_preview(
-	instanceId: string,
-	projectPath: string,
-): Promise<PackSyncPreview> {
-	return invoke('plugin:instance|instance_get_pack_sync_preview', { instanceId, projectPath })
-}
-
 export function sync_pack(instanceId: string, projectPath: string): Promise<void> {
 	return invoke('plugin:instance|instance_sync_pack', { instanceId, projectPath })
 }
@@ -64,14 +46,6 @@ export function desync_pack(
 	mode: DesyncServerMode,
 ): Promise<void> {
 	return invoke('plugin:instance|instance_desync_pack', { instanceId, packId, mode })
-}
-
-export function upload_synced_pack(
-	path: string,
-	projectType: SyncedPackType,
-	gameVersions: string[],
-): Promise<void> {
-	return invoke('plugin:instance|instance_upload_synced_pack', { path, projectType, gameVersions })
 }
 
 export function set_synced_pack_enabled(packId: string, enabled: boolean): Promise<void> {

@@ -88,13 +88,7 @@ type ReleaseChannel = 'release' | 'beta' | 'alpha'
 
 export type InstanceLoader = 'vanilla' | 'forge' | 'fabric' | 'quilt' | 'neoforge'
 
-export type ContentSourceKind =
-	| 'local'
-	| 'modrinth_modpack'
-	| 'server_project'
-	| 'modrinth_hosting'
-	| 'imported_modpack'
-	| 'shared_instance'
+export type ContentSourceKind = 'local' | 'modrinth_modpack' | 'server_project' | 'imported_modpack'
 
 export type ContentFile = {
 	enabled: boolean
@@ -174,18 +168,11 @@ export type AppSettings = {
 	advanced_rendering: boolean
 	native_decorations: boolean
 	worlds_in_home: boolean
-	sync_theme_across_devices: boolean
-	sync_behavior_across_devices: boolean
-	sync_features_across_devices: boolean
 	show_files_tab_in_instances: boolean
 	show_worlds_tab_in_instances: boolean
 	show_screenshots_tab_in_instances: boolean
-	show_skin_selector_in_sidebar: boolean
 
-	telemetry: boolean
-	discord_rpc: boolean
 	developer_mode: boolean
-	personalized_ads: boolean
 
 	extra_launch_args: string[]
 	custom_env_vars: [string, string][]
@@ -197,7 +184,6 @@ export type AppSettings = {
 	always_show_copy_details: boolean
 	hide_installed_modpacks: boolean
 	advanced_filters_collapsed: boolean
-	dismissed_photosensitivity_filter_warning: boolean
 	refocus_on_game_close: boolean
 	compact_instance_cards: boolean
 	show_play_time: boolean

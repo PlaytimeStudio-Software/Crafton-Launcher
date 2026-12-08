@@ -1,50 +1,3 @@
-import type { ContentApi } from '@crafton/api-client'
-
-import { compareByIndex } from './utils'
-// noinspection JSUnusedGlobalSymbols
-
-type ProjectWithStatus = { status: string } | null | undefined
-
-export const isApproved = (project: ProjectWithStatus) => {
-	return project && APPROVED_PROJECT_STATUSES.includes(project.status)
-}
-
-export const isListed = (project: ProjectWithStatus) => {
-	return project && LISTED_PROJECT_STATUSES.includes(project.status)
-}
-
-export const isUnlisted = (project: ProjectWithStatus) => {
-	return project && UNLISTED_PROJECT_STATUSES.includes(project.status)
-}
-
-export const isPrivate = (project: ProjectWithStatus) => {
-	return project && PRIVATE_PROJECT_STATUSES.includes(project.status)
-}
-
-export const isRejected = (project: ProjectWithStatus) => {
-	return project && REJECTED_PROJECT_STATUSES.includes(project.status)
-}
-
-export const isUnderReview = (project: ProjectWithStatus) => {
-	return project && UNDER_REVIEW_PROJECT_STATUSES.includes(project.status)
-}
-
-export const isDraft = (project: ProjectWithStatus) => {
-	return project && DRAFT_PROJECT_STATUSES.includes(project.status)
-}
-
-export const showDownloadCount = (project: ProjectWithStatus) => {
-	return project && !['draft', 'processing', 'rejected'].includes(project.status)
-}
-
-export const APPROVED_PROJECT_STATUSES = ['approved', 'archived', 'unlisted', 'private']
-export const LISTED_PROJECT_STATUSES = ['approved', 'archived']
-export const UNLISTED_PROJECT_STATUSES = ['unlisted', 'withheld']
-export const PRIVATE_PROJECT_STATUSES = ['private', 'rejected', 'processing']
-export const REJECTED_PROJECT_STATUSES = ['rejected', 'withheld']
-export const UNDER_REVIEW_PROJECT_STATUSES = ['processing']
-export const DRAFT_PROJECT_STATUSES = ['draft']
-
 export type GameVersionTag = {
 	version: string
 	version_type: string
@@ -275,30 +228,4 @@ function validateRange(range: string): string {
 
 function formatMinecraftMinorVersion(major: string, minor: number): string {
 	return minor === 0 ? major : `${major}.${minor}`
-}
-
-export const PROJECT_TYPE_PRECEDENCE = [
-	'server',
-	'modpack',
-	'datapack',
-	'plugin',
-	'shader',
-	'resourcepack',
-	'mod',
-	'project',
-] as const
-
-export function getPrimaryProjectType(project: ContentApi.Projects.v3.Project): DisplayProjectType {
-	if (project.minecraft_server != null) {
-		return 'server'
-	} else {
-		const sorted = project.project_types
-			.slice()
-			.sort((a, b) => compareByIndex(PROJECT_TYPE_PRECEDENCE, a, b))
-		if (sorted.length > 0) {
-			return sorted[0]
-		} else {
-			return 'project'
-		}
-	}
 }

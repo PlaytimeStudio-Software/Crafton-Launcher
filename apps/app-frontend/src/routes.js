@@ -24,10 +24,6 @@ export default new createRouter({
 			},
 		},
 		{
-			path: '/hosting/:rest(.*)*',
-			redirect: '/',
-		},
-		{
 			path: '/browse/:projectType',
 			name: 'Discover content',
 			component: () => import('@/platform/adapters/browse/browse-page.vue'),

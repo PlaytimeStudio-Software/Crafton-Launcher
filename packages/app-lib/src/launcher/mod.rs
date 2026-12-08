@@ -1280,12 +1280,6 @@ pub async fn launch_minecraft(
         }
     }
 
-    let _ = state
-        .presence
-        .discord_rpc
-        .set_activity(&format!("Playing {}", instance.name), true, &state.pool)
-        .await;
-
     // Create Minecraft child by inserting it into the state
     // This also spawns the process and prepares the subsequent processes
     state

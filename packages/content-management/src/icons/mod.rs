@@ -8,7 +8,6 @@ pub const MAX_ICON_SYMBOL_LENGTH: usize = 64;
 /// The background drawn behind an icon's symbol.
 #[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
 #[serde(tag = "type", rename_all = "snake_case")]
-#[cfg_attr(feature = "utoipa", derive(utoipa::ToSchema))]
 pub enum IconBackground {
     /// A solid `#RRGGBB` color.
     Color { value: String },
@@ -24,7 +23,6 @@ pub enum IconBackground {
 ///
 /// Symbol IDs are defined by the frontend's symbol catalog, so only their format is validated.
 #[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
-#[cfg_attr(feature = "utoipa", derive(utoipa::ToSchema))]
 pub struct IconConfig {
     pub background: IconBackground,
     pub symbol: String,

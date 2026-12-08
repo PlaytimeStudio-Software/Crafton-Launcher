@@ -754,25 +754,11 @@ const advancedFiltersCollapsed = computed({
 	},
 })
 
-const dismissedPhotosensitivityFilterWarning = computed({
-	get: () => appSettings.dismissedPhotosensitivityFilterWarning,
-	set: (value) => {
-		appSettings.dismissedPhotosensitivityFilterWarning = value
-		getSettings()
-			.then((settings) => {
-				settings.dismissed_photosensitivity_filter_warning = value
-				return setSettings(settings)
-			})
-			.catch(handleError)
-	},
-})
-
 provideBrowseManager({
 	tags,
 	projectType,
 	...searchState,
 	advancedFiltersCollapsed,
-	dismissedPhotosensitivityFilterWarning,
 	getProjectLink: (result: ContentApi.Search.v3.ResultSearchProject) => ({
 		path: `/project/${result.project_id ?? result.slug}`,
 		query: {
@@ -787,7 +773,6 @@ provideBrowseManager({
 	}),
 	selectableProjectTypes,
 	showProjectTypeTabs: computed(() => true),
-	variant: 'app',
 	getCardActions,
 	installContext,
 	providedFilters: combinedProvidedFilters,

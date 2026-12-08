@@ -41,12 +41,6 @@ export const FILE_IMAGE_EXTENSIONS = ['png', 'jpg', 'jpeg', 'gif', 'svg', 'webp'
 
 export const FILE_ARCHIVE_EXTENSIONS = ['zip', 'jar', 'tar', 'gz', 'rar', '7z'] as const
 
-// Type for extension strings
-export type CodeExtension = (typeof FILE_CODE_EXTENSIONS)[number]
-export type TextExtension = (typeof FILE_TEXT_EXTENSIONS)[number]
-export type ImageExtension = (typeof FILE_IMAGE_EXTENSIONS)[number]
-export type ArchiveExtension = (typeof FILE_ARCHIVE_EXTENSIONS)[number]
-
 /**
  * Extract file extension from filename (lowercase)
  */
@@ -73,13 +67,6 @@ export function isTextFile(ext: string): boolean {
  */
 export function isImageFile(ext: string): boolean {
 	return (FILE_IMAGE_EXTENSIONS as readonly string[]).includes(ext.toLowerCase())
-}
-
-/**
- * Check if extension is an archive file
- */
-export function isArchiveFile(ext: string): boolean {
-	return (FILE_ARCHIVE_EXTENSIONS as readonly string[]).includes(ext.toLowerCase())
 }
 
 /**

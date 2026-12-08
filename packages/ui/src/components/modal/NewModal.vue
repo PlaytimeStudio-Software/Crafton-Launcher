@@ -540,14 +540,10 @@ function show(event?: MouseEvent) {
 	clearModalTimers()
 	modalDocument.value = modalAnchor.value?.ownerDocument ?? document
 	props.onShow?.()
-	const wasEmpty = modalStackSize() === 0
 	stackDepth.value = Math.max(modalStackSize(), nextRenderedModalDepth())
 	open.value = true
 	previousFocusEl = getModalDocument().activeElement
 	pushModal()
-	if (wasEmpty) {
-		modalBehavior?.onShow?.()
-	}
 
 	getModalDocument().body.style.overflow = 'hidden'
 	getModalWindow().addEventListener('keydown', handleWindowKeyDown)
@@ -613,7 +609,6 @@ function finishHide() {
 function releaseModal() {
 	popModal()
 	if (modalStackSize() === 0) {
-		modalBehavior?.onHide?.()
 		getModalDocument().body.style.overflow = ''
 	}
 	getModalWindow().removeEventListener('keydown', handleWindowKeyDown)

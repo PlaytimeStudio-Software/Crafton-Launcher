@@ -36,8 +36,8 @@ const statusMetadata: Record<ProjectStatus, { message: MessageDescriptor }> = {
 	},
 	withheld: {
 		message: defineMessage({
-			id: 'project.visibility.unlisted-by-staff',
-			defaultMessage: 'Unlisted by staff',
+			id: 'project.visibility.unlisted',
+			defaultMessage: 'Unlisted',
 		}),
 	},
 	private: {

@@ -10,10 +10,7 @@ use syn::{
 };
 
 #[derive(Default, FromMeta)]
-struct Args {
-    #[darling(default)]
-    schema: bool,
-}
+struct Args {}
 
 #[derive(Default, FromMeta)]
 struct AttributeArgs {
@@ -61,32 +58,29 @@ enum Representation {
 ///
 /// - **`#[serde_binhum]`**: Generates human-readable and binary Serde proxies
 ///   and delegates `Serialize` and `Deserialize` to the appropriate proxy.
-/// - **`#[serde_binhum(schema)]`**: Also forwards `utoipa::PartialSchema` and
-///   `utoipa::ToSchema` to the human-readable proxy.
 /// - **`#[serde_binhum(human(...))]`**: Adds the enclosed Serde options only
 ///   to the human-readable proxy. This can be placed on the type, a variant, or
 ///   a field.
 /// - **`#[serde_binhum(binary(...))]`**: Adds the enclosed Serde options only
 ///   to the binary proxy. This can be placed on the type, a variant, or a field.
 pub fn serde_binhum(args: TokenStream, input: TokenStream) -> TokenStream {
-    let args = match NestedMeta::parse_meta_list(args.into())
+    if let Err(error) = NestedMeta::parse_meta_list(args.into())
         .map_err(darling::Error::from)
         .and_then(|args| Args::from_list(&args))
     {
-        Ok(args) => args,
-        Err(error) => return error.write_errors().into(),
-    };
+        return error.write_errors().into();
+    }
     let item = parse_macro_input!(input as Item);
 
-    expand(args, item)
+    expand(item)
         .unwrap_or_else(|error| error.to_compile_error())
         .into()
 }
 
-fn expand(args: Args, item: Item) -> Result<proc_macro2::TokenStream> {
+fn expand(item: Item) -> Result<proc_macro2::TokenStream> {
     match item {
-        Item::Enum(item) => expand_enum(args, item),
-        Item::Struct(item) => expand_struct(args, item),
+        Item::Enum(item) => expand_enum(item),
+        Item::Struct(item) => expand_struct(item),
         item => Err(Error::new_spanned(
             item,
             "`serde_binhum` only supports structs and enums",
@@ -94,21 +88,18 @@ fn expand(args: Args, item: Item) -> Result<proc_macro2::TokenStream> {
     }
 }
 
-fn expand_enum(
-    args: Args,
-    mut item: ItemEnum,
-) -> Result<proc_macro2::TokenStream> {
+fn expand_enum(mut item: ItemEnum) -> Result<proc_macro2::TokenStream> {
     validate_item(&item.ident, &item.generics.params, &item.attrs)?;
 
     let ident = item.ident.clone();
-    let human = enum_proxy(&item, Representation::Human, args.schema)?;
-    let binary = enum_proxy(&item, Representation::Binary, false)?;
+    let human = enum_proxy(&item, Representation::Human)?;
+    let binary = enum_proxy(&item, Representation::Binary)?;
     clean_attributes(&mut item.attrs);
     for variant in &mut item.variants {
         clean_attributes(&mut variant.attrs);
         clean_fields(&mut variant.fields);
     }
-    let implementations = implementations(&ident, args.schema);
+    let implementations = implementations(&ident);
 
     Ok(quote! {
         #item
@@ -121,18 +112,15 @@ fn expand_enum(
     })
 }
 
-fn expand_struct(
-    args: Args,
-    mut item: ItemStruct,
-) -> Result<proc_macro2::TokenStream> {
+fn expand_struct(mut item: ItemStruct) -> Result<proc_macro2::TokenStream> {
     validate_item(&item.ident, &item.generics.params, &item.attrs)?;
 
     let ident = item.ident.clone();
-    let human = struct_proxy(&item, Representation::Human, args.schema)?;
-    let binary = struct_proxy(&item, Representation::Binary, false)?;
+    let human = struct_proxy(&item, Representation::Human)?;
+    let binary = struct_proxy(&item, Representation::Binary)?;
     clean_attributes(&mut item.attrs);
     clean_fields(&mut item.fields);
-    let implementations = implementations(&ident, args.schema);
+    let implementations = implementations(&ident);
 
     Ok(quote! {
         #item
@@ -181,7 +169,6 @@ fn validate_item(
 fn enum_proxy(
     item: &ItemEnum,
     representation: Representation,
-    schema: bool,
 ) -> Result<ItemEnum> {
     let mut proxy = item.clone();
     proxy.ident = match representation {
@@ -189,12 +176,8 @@ fn enum_proxy(
         Representation::Binary => format_ident!("BinaryProxy"),
     };
     proxy.vis = syn::Visibility::Inherited;
-    proxy.attrs = proxy_item_attributes(
-        &item.attrs,
-        &item.ident,
-        representation,
-        schema,
-    )?;
+    proxy.attrs =
+        proxy_item_attributes(&item.attrs, &item.ident, representation)?;
 
     for variant in &mut proxy.variants {
         variant.attrs = proxy_attributes(&variant.attrs, representation)?;
@@ -207,7 +190,6 @@ fn enum_proxy(
 fn struct_proxy(
     item: &ItemStruct,
     representation: Representation,
-    schema: bool,
 ) -> Result<ItemStruct> {
     let mut proxy = item.clone();
     proxy.ident = match representation {
@@ -215,12 +197,8 @@ fn struct_proxy(
         Representation::Binary => format_ident!("BinaryProxy"),
     };
     proxy.vis = syn::Visibility::Inherited;
-    proxy.attrs = proxy_item_attributes(
-        &item.attrs,
-        &item.ident,
-        representation,
-        schema,
-    )?;
+    proxy.attrs =
+        proxy_item_attributes(&item.attrs, &item.ident, representation)?;
     proxy_fields(&mut proxy.fields, representation)?;
 
     Ok(proxy)
@@ -230,14 +208,10 @@ fn proxy_item_attributes(
     attrs: &[Attribute],
     remote: &Ident,
     representation: Representation,
-    schema: bool,
 ) -> Result<Vec<Attribute>> {
     let mut attrs = proxy_attributes(attrs, representation)?;
-    let derive = if schema {
-        parse_quote!(#[derive(serde::Deserialize, serde::Serialize, utoipa::ToSchema)])
-    } else {
-        parse_quote!(#[derive(serde::Deserialize, serde::Serialize)])
-    };
+    let derive: Attribute =
+        parse_quote!(#[derive(serde::Deserialize, serde::Serialize)]);
     let remote = remote.to_string();
     let remote: Attribute = parse_quote!(#[serde(remote = #remote)]);
     attrs.insert(0, remote);
@@ -279,8 +253,7 @@ fn proxy_attributes(
         } else if attr.path().is_ident("serde_binhum") {
             representation_options
                 .extend(parse_representation_options(attr, representation)?);
-        } else if attr.path().is_ident("doc") || attr.path().is_ident("schema")
-        {
+        } else if attr.path().is_ident("doc") {
             output.push(attr.clone());
         }
     }
@@ -333,29 +306,7 @@ fn clean_attributes(attrs: &mut Vec<Attribute>) {
     });
 }
 
-fn implementations(ident: &Ident, schema: bool) -> proc_macro2::TokenStream {
-    let schema = schema.then(|| {
-        quote! {
-            impl ::utoipa::PartialSchema for #ident {
-                fn schema()
-                -> ::utoipa::openapi::RefOr<::utoipa::openapi::schema::Schema> {
-                    <HumanProxy as ::utoipa::PartialSchema>::schema()
-                }
-            }
-
-            impl ::utoipa::ToSchema for #ident {
-                fn schemas(
-                    schemas: &mut ::std::vec::Vec<(
-                        ::std::string::String,
-                        ::utoipa::openapi::RefOr<::utoipa::openapi::schema::Schema>,
-                    )>,
-                ) {
-                    <HumanProxy as ::utoipa::ToSchema>::schemas(schemas);
-                }
-            }
-        }
-    });
-
+fn implementations(ident: &Ident) -> proc_macro2::TokenStream {
     quote! {
         impl ::serde::Serialize for #ident {
             fn serialize<S>(
@@ -388,6 +339,5 @@ fn implementations(ident: &Ident, schema: bool) -> proc_macro2::TokenStream {
             }
         }
 
-        #schema
     }
 }

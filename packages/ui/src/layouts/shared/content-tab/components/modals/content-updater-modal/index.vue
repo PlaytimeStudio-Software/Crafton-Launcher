@@ -204,11 +204,7 @@
 				<span>{{
 					warning ??
 					formatMessage(
-						incompatibilityWarningMode
-							? messages.incompatibilityWarning
-							: isApp
-								? messages.updateWarningApp
-								: messages.updateWarningWeb,
+						incompatibilityWarningMode ? messages.incompatibilityWarning : messages.updateWarning,
 					)
 				}}</span>
 			</div>
@@ -349,14 +345,10 @@ const messages = defineMessages({
 		id: 'instances.updater-modal.select-version',
 		defaultMessage: 'Select a version to view its changelog',
 	},
-	updateWarningApp: {
+	updateWarning: {
 		id: 'instances.updater-modal.warning-app',
 		defaultMessage:
 			'Updating can break your instance. Review version changelogs and back up first.',
-	},
-	updateWarningWeb: {
-		id: 'instances.updater-modal.warning-web',
-		defaultMessage: 'Updating can break your world. Review version changelogs and back up first.',
 	},
 	incompatibilityWarning: {
 		id: 'instances.updater-modal.incompatibility-warning',
@@ -420,7 +412,6 @@ const props = withDefaults(
 		currentGameVersion: string
 		currentLoader: string
 		currentVersionId: string
-		isApp: boolean
 		/** The project type (e.g. mod, shader, resourcepack, datapack, modpack). */
 		projectType?: string
 		projectIconUrl?: string

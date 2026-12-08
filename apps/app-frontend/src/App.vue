@@ -61,7 +61,6 @@ import {
 } from '@/features/instances/launch-state'
 import { provideMinecraftAccounts } from '@/features/minecraft-accounts/context'
 import { provideSettingsActions } from '@/features/settings/settings-actions'
-import { debugAnalytics, initAnalytics, trackEvent } from '@/helpers/analytics'
 import { check_reachable } from '@/helpers/auth.js'
 import { get_version } from '@/helpers/cache.js'
 import { gameSettingsQueryOptions } from '@/helpers/game-options'
@@ -421,17 +420,11 @@ async function setupApp() {
 	const {
 		native_decorations,
 		theme,
-		telemetry,
-		hide_nametag_skins_page,
 		advanced_rendering,
 		toggle_sidebar,
-		sync_theme_across_devices,
-		sync_behavior_across_devices,
-		sync_features_across_devices,
 		show_files_tab_in_instances,
 		show_worlds_tab_in_instances,
 		show_screenshots_tab_in_instances,
-		show_skin_selector_in_sidebar,
 		refocus_on_game_close,
 		compact_instance_cards,
 		show_play_time,
@@ -441,7 +434,6 @@ async function setupApp() {
 		always_show_copy_details,
 		hide_installed_modpacks,
 		advanced_filters_collapsed,
-		dismissed_photosensitivity_filter_warning,
 		developer_mode,
 		feature_flags,
 		pending_update_toast_for_version,
@@ -468,15 +460,10 @@ async function setupApp() {
 
 	appTheme.preferred = theme
 	appTheme.advancedRendering = advanced_rendering
-	appTheme.syncAcrossDevices = sync_theme_across_devices
-	appSettings.syncBehaviorAcrossDevices = sync_behavior_across_devices
-	appSettings.syncFeaturesAcrossDevices = sync_features_across_devices
-	appSettings.hideNametagSkinsPage = hide_nametag_skins_page
 	appSettings.toggleSidebar = toggle_sidebar
 	appSettings.showFilesTabInInstances = show_files_tab_in_instances
 	appSettings.showWorldsTabInInstances = show_worlds_tab_in_instances
 	appSettings.showScreenshotsTabInInstances = show_screenshots_tab_in_instances
-	appSettings.showSkinSelectorInSidebar = show_skin_selector_in_sidebar
 	appSettings.refocusOnGameClose = refocus_on_game_close
 	appSettings.compactInstanceCards = compact_instance_cards
 	appSettings.showPlayTime = show_play_time
@@ -486,7 +473,6 @@ async function setupApp() {
 	appSettings.alwaysShowCopyDetails = always_show_copy_details
 	appSettings.hideInstalledModpacks = hide_installed_modpacks
 	appSettings.advancedFiltersCollapsed = advanced_filters_collapsed
-	appSettings.dismissedPhotosensitivityFilterWarning = dismissed_photosensitivity_filter_warning
 	appSettings.devMode = developer_mode
 	stateInitialized.value = true
 	debugStartup('App state initialized')
@@ -498,12 +484,6 @@ async function setupApp() {
 			isFullscreen.value = await getCurrentWindow().isFullscreen()
 		}),
 	)
-
-	if (telemetry) {
-		initAnalytics()
-		if (dev) debugAnalytics()
-		trackEvent('Launched', { version, dev })
-	}
 
 	const osType = await traceStartupStep('Read operating system type', async () => type())
 	if (osType === 'macos') {
@@ -676,9 +656,6 @@ async function handleCommand(e) {
 			} else {
 				await install_create_modpack_instance(location).catch(handleError)
 			}
-			trackEvent('InstanceCreate', {
-				source: 'CreationModalFileDrop',
-			})
 		}
 	} else if (e.event === 'LaunchInstance') {
 		const instance = await getInstance(e.id).catch(handleError)
@@ -1254,7 +1231,6 @@ provideAppUpdateDownloadProgress(appUpdateDownload)
 		:current-game-version="contentInstallIncompatibilityWarningCurrentGameVersion"
 		:current-loader="contentInstallIncompatibilityWarningCurrentLoader"
 		current-version-id=""
-		:is-app="true"
 		:project-type="contentInstallIncompatibilityWarningProjectType"
 		:project-icon-url="contentInstallIncompatibilityWarningProjectIconUrl"
 		:project-name="contentInstallIncompatibilityWarningProjectName"

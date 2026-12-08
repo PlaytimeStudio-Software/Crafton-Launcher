@@ -148,7 +148,6 @@ async function handleExportDebugInfo() {
 				:description="formatMessage(messages.clearCacheConfirmDescription)"
 				:has-to-type="false"
 				:proceed-label="formatMessage(messages.clearCache)"
-				:show-ad-on-close="false"
 				@proceed="clearCache"
 			/>
 			<h2 class="m-0 text-lg font-semibold text-contrast">

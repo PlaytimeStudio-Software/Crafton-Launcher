@@ -38,9 +38,6 @@ pub use self::process::*;
 mod java_globals;
 pub use self::java_globals::*;
 
-mod discord;
-pub use self::discord::*;
-
 mod minecraft_auth;
 pub use self::minecraft_auth::*;
 
@@ -57,9 +54,6 @@ pub(crate) use self::installs::Installs;
 
 mod instance_locks;
 pub(crate) use self::instance_locks::InstanceLocks;
-
-mod presence;
-pub use self::presence::Presence;
 
 mod synced_options;
 pub(crate) use self::synced_options::SyncedOptions;
@@ -97,8 +91,6 @@ pub struct State {
     pub(crate) installs: Installs,
     pub(crate) instance_locks: InstanceLocks,
     pub(crate) synced_options: SyncedOptions,
-
-    pub presence: Presence,
 
     /// Process manager
     pub process_manager: ProcessManager,
@@ -211,18 +203,16 @@ impl State {
                 tracing::error!("Error migrating legacy instance icons: {e}");
             }
 
-            let res = tokio::try_join!(
-                state.presence.discord_rpc.clear_to_default(
-                    true,
-                    &state.pool,
-                    &state.process_manager,
-                ),
+            let (refresh, migrate) = tokio::join!(
                 refresh_all_instances(state),
                 Settings::migrate(&state.pool),
             );
 
-            if let Err(e) = res {
-                tracing::error!("Error running discord RPC: {e}");
+            if let Err(e) = refresh {
+                tracing::error!("Error refreshing instances: {e}");
+            }
+            if let Err(e) = migrate {
+                tracing::error!("Error migrating settings: {e}");
             }
         });
 
@@ -307,8 +297,6 @@ impl State {
         )
         .await?;
 
-        let presence = Presence::init()?;
-
         tracing::info!("Initializing file watcher");
         let file_watcher = instances::watcher::init_watcher().await?;
 
@@ -324,7 +312,6 @@ impl State {
             installs: Installs::new(),
             instance_locks: InstanceLocks::default(),
             synced_options: SyncedOptions::default(),
-            presence,
             process_manager,
             restart_after_pending_update: AtomicBool::new(false),
             pool,

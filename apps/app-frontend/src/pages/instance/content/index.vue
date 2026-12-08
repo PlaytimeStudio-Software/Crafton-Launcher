@@ -57,7 +57,6 @@
 							? (instance.link?.version_id ?? '')
 							: (updatingProject?.version?.id ?? '')
 					"
-					:is-app="true"
 					:project-type="updatingModpack ? 'modpack' : updatingProject?.project_type"
 					:project-icon-url="
 						updatingModpack ? displayedModpackProject?.icon_url : updatingProject?.project?.icon_url
@@ -117,7 +116,6 @@ import { useManagedContentPolicy } from '@/composables/instances/use-managed-con
 import { useSyncedPackActions } from '@/composables/instances/use-synced-pack-actions'
 import { useAppEvent } from '@/composables/use-app-event'
 import { useAppSettings } from '@/composables/use-app-settings.ts'
-import { trackEvent } from '@/helpers/analytics'
 import { get_project_versions, get_version, get_version_many } from '@/helpers/cache.js'
 import { install_bulk_update_content } from '@/helpers/install'
 import {
@@ -746,20 +744,12 @@ const toggleContentMutation = useMutation({
 		return toggle_disable_project(instanceId, originalFilePath, enabled)
 	},
 	onSuccess: async (newPath, variables) => {
-		const { mod, enabled } = variables
+		const { enabled } = variables
 		if (newPath !== null) {
 			updateToggledContent(variables, {
 				file_path: newPath,
 				file_name: fileNameFromPath(newPath),
 				enabled,
-			})
-			trackEvent('InstanceProjectDisable', {
-				loader: instance.value.loader,
-				game_version: instance.value.game_version,
-				id: mod.project?.id,
-				name: mod.project?.title ?? mod.file_name,
-				project_type: mod.project_type,
-				disabled: !enabled,
 			})
 		} else {
 			await refreshContentState('must_revalidate')
@@ -826,14 +816,6 @@ async function removeMod(mod: ContentItem) {
 		} else {
 			projects.value = projects.value.filter((x) => removedPath !== x.file_path)
 		}
-
-		trackEvent('InstanceProjectRemove', {
-			loader: instance.value.loader,
-			game_version: instance.value.game_version,
-			id: mod.project?.id,
-			name: mod.project?.title ?? mod.file_name,
-			project_type: mod.project_type,
-		})
 	} catch (err) {
 		handleError(err as Error)
 	} finally {
@@ -939,14 +921,6 @@ async function updateProject(mod: ContentItem) {
 			mod.file_path,
 			updateVersionId,
 		)
-
-		trackEvent('InstanceProjectUpdate', {
-			loader: instance.value.loader,
-			game_version: instance.value.game_version,
-			id: mod.project?.id,
-			name: mod.project?.title ?? mod.file_name,
-			project_type: mod.project_type,
-		})
 	} catch (err) {
 		handleError(err as Error)
 		throw err
@@ -966,14 +940,6 @@ async function switchProjectVersion(mod: ContentItem, version: ContentApi.Versio
 
 	try {
 		await switch_project_version_with_dependencies(instance.value.id, oldPath, version.id)
-
-		trackEvent('InstanceProjectUpdate', {
-			loader: instance.value.loader,
-			game_version: instance.value.game_version,
-			id: mod.project?.id,
-			name: mod.project?.title ?? mod.file_name,
-			project_type: mod.project_type,
-		})
 	} catch (err) {
 		handleError(err as Error)
 	} finally {

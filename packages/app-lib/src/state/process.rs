@@ -407,13 +407,6 @@ impl ProcessManager {
         }
     }
 
-    pub async fn wait_for(&self, id: Uuid) -> crate::Result<()> {
-        if let Some(mut process) = self.processes.get_mut(&id) {
-            process.child.wait().await?;
-        }
-        Ok(())
-    }
-
     pub async fn kill(&self, id: Uuid) -> crate::Result<()> {
         if let Some(mut process) = self.processes.get_mut(&id) {
             process.child.kill().await?;
@@ -1022,12 +1015,6 @@ impl Process {
         {
             tracing::warn!("Failed to write exit status to log file: {}", e);
         }
-
-        let _ = state
-            .presence
-            .discord_rpc
-            .clear_to_default(true, &state.pool, &state.process_manager)
-            .await;
 
         #[cfg(feature = "tauri")]
         {

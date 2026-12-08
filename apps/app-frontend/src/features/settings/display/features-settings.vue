@@ -88,12 +88,10 @@ const messages = defineMessages({
 })
 
 type FeaturesSettingsState = {
-	syncFeaturesAcrossDevices: boolean
 	showFilesTab: boolean
 	showWorldsTab: boolean
 	showScreenshotsTab: boolean
 	showAllScreenshots: boolean
-	showSkinSelector: boolean
 	quickInstanceCount: number
 	showJumpIn: boolean
 }
@@ -107,12 +105,10 @@ function getFeaturesSettingsState(
 	globalSyncedOptions: GlobalSyncedOptions,
 ): FeaturesSettingsState {
 	return {
-		syncFeaturesAcrossDevices: settings.sync_features_across_devices,
 		showFilesTab: settings.show_files_tab_in_instances,
 		showWorldsTab: settings.show_worlds_tab_in_instances,
 		showScreenshotsTab: settings.show_screenshots_tab_in_instances,
 		showAllScreenshots: globalSyncedOptions.screenshots,
-		showSkinSelector: settings.show_skin_selector_in_sidebar,
 		quickInstanceCount: quickInstances.limit.value ?? QUICK_INSTANCE_LIMIT_MAX,
 		showJumpIn: settings.show_jump_in,
 	}
@@ -131,11 +127,9 @@ const settingsMutation = useMutation({
 		const latestSettings = await get()
 		const nextSettings: AppSettings = {
 			...latestSettings,
-			sync_features_across_devices: value.syncFeaturesAcrossDevices,
 			show_files_tab_in_instances: value.showFilesTab,
 			show_worlds_tab_in_instances: value.showWorldsTab,
 			show_screenshots_tab_in_instances: value.showScreenshotsTab,
-			show_skin_selector_in_sidebar: value.showSkinSelector,
 			show_jump_in: value.showJumpIn,
 		}
 
@@ -152,11 +146,9 @@ const settingsMutation = useMutation({
 		if (screenshotsChanged) {
 			await queryClient.invalidateQueries({ queryKey: screenshotKeys.all })
 		}
-		appSettings.setFeaturesSyncAcrossDevices(value.syncFeaturesAcrossDevices)
 		appSettings.showFilesTabInInstances = value.showFilesTab
 		appSettings.showWorldsTabInInstances = value.showWorldsTab
 		appSettings.showScreenshotsTabInInstances = value.showScreenshotsTab
-		appSettings.showSkinSelectorInSidebar = value.showSkinSelector
 		appSettings.showJumpIn = value.showJumpIn
 
 		if (updateQuickInstanceCount) {

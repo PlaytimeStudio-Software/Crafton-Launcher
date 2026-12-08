@@ -3,14 +3,10 @@
 		class="flex flex-1 flex-col gap-2"
 		:class="[
 			minLogHeight && !isFullscreen ? 'min-h-min' : 'min-h-0',
-			isFullscreen ? `fixed inset-0 z-[15] bg-surface-1 p-6 py-8 ${isApp ? 'pt-12' : ''}` : '',
+			isFullscreen ? 'fixed inset-0 z-[15] bg-surface-1 p-6 py-8 pt-12' : '',
 		]"
 	>
-		<div
-			v-if="isApp && isFullscreen"
-			data-tauri-drag-region
-			class="absolute inset-x-0 top-0 h-12"
-		/>
+		<div v-if="isFullscreen" data-tauri-drag-region class="absolute inset-x-0 top-0 h-12" />
 		<CollapsibleAdmonition
 			v-if="ctx.crashAnalysis?.value && !isFullscreen"
 			class="mb-2 shrink-0"
@@ -129,8 +125,6 @@ import NewModal from '#ui/components/modal/NewModal.vue'
 import ShareModal from '#ui/components/modal/ShareModal.vue'
 import { useModalStack } from '#ui/composables/modal-stack'
 import { injectContentClient } from '#ui/providers'
-import { injectModalBehavior } from '#ui/providers/modal-behavior'
-import { injectPageContext } from '#ui/providers/page-context'
 import { injectNotificationManager } from '#ui/providers/web-notifications.ts'
 
 import ConsoleActionButtons from './components/ConsoleActionButtons.vue'
@@ -153,8 +147,6 @@ defineProps<{
 
 const ctx = injectConsoleManager()
 const client = injectContentClient()
-const modalBehavior = injectModalBehavior()
-const pageContext = injectPageContext(null)
 const { addNotification } = injectNotificationManager()
 const { hasModal } = useModalStack()
 
@@ -179,9 +171,6 @@ const isDeleting = ref(false)
 const searchQuery = ref('')
 const isFullscreen = ref(false)
 const fullscreenBodyClass = 'crafton-console-fullscreen-active'
-const fullscreenIntercomPadding = 20
-const fullscreenIntercomPaddingRequestId = Symbol('console-fullscreen')
-const isApp = typeof window !== 'undefined' && !!Reflect.get(window, '__TAURI_INTERNALS__')
 const isSharing = ref(false)
 const { activeFilters, toggleFilter, buildFilterPredicate } = useConsoleFilters()
 const hasLogs = computed(() => ctx.logLines.value.length > 0)
@@ -224,11 +213,6 @@ onBeforeUnmount(() => {
 	if (isFullscreen.value) {
 		document.body.style.overflow = ''
 		document.body.classList.remove(fullscreenBodyClass)
-		pageContext?.intercomBubble?.requestHorizontalPadding?.(
-			fullscreenIntercomPaddingRequestId,
-			null,
-		)
-		modalBehavior?.onHide?.()
 	}
 })
 
@@ -337,19 +321,9 @@ function toggleFullscreen() {
 	if (isFullscreen.value) {
 		document.body.style.overflow = 'hidden'
 		document.body.classList.add(fullscreenBodyClass)
-		pageContext?.intercomBubble?.requestHorizontalPadding?.(
-			fullscreenIntercomPaddingRequestId,
-			fullscreenIntercomPadding,
-		)
-		modalBehavior?.onShow?.()
 	} else {
 		document.body.style.overflow = ''
 		document.body.classList.remove(fullscreenBodyClass)
-		pageContext?.intercomBubble?.requestHorizontalPadding?.(
-			fullscreenIntercomPaddingRequestId,
-			null,
-		)
-		modalBehavior?.onHide?.()
 	}
 	nextTick(() => {
 		terminalRef.value?.fit()
@@ -480,18 +454,6 @@ async function handleShare() {
 </script>
 
 <style>
-.crafton-console-fullscreen-active .intercom-lightweight-app,
-.crafton-console-fullscreen-active .intercom-lightweight-app-launcher,
-.crafton-console-fullscreen-active .intercom-lightweight-app-messenger,
-.crafton-console-fullscreen-active .intercom-launcher-frame,
-.crafton-console-fullscreen-active .intercom-messenger-frame,
-.crafton-console-fullscreen-active #intercom-container,
-.crafton-console-fullscreen-active #intercom-frame,
-.crafton-console-fullscreen-active iframe[name='intercom-launcher-frame'],
-.crafton-console-fullscreen-active iframe[name='intercom-messenger-frame'] {
-	z-index: 14 !important;
-}
-
 .crafton-console-fullscreen-active .loading-indicator-container,
 .crafton-console-fullscreen-active .app-contents::before {
 	z-index: 14 !important;

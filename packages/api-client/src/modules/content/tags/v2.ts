@@ -6,15 +6,6 @@ export class ContentTagsV2Module extends AbstractModule {
 		return 'content_tags_v2'
 	}
 
-	/** Get SPDX licenses available from the backend. */
-	public async getLicenses(): Promise<ContentApi.Tags.v2.License[]> {
-		return this.client.request<ContentApi.Tags.v2.License[]>('/tag/license', {
-			api: 'content',
-			version: 2,
-			method: 'GET',
-		})
-	}
-
 	/**
 	 * Get license text by SPDX identifier
 	 *

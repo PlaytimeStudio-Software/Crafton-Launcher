@@ -1,7 +1,4 @@
 {
-	"action.no-permission": {
-		"defaultMessage": "You do not have permission."
-	},
 	"app.appearance-settings.native-decorations.description": {
 		"defaultMessage": "Use your operating system's title bar and window controls. Requires an app restart."
 	},
@@ -14,12 +11,6 @@
 	"badge.beta": {
 		"defaultMessage": "Beta"
 	},
-	"badge.beta-release": {
-		"defaultMessage": "Beta Release"
-	},
-	"badge.new": {
-		"defaultMessage": "New"
-	},
 	"badge.release": {
 		"defaultMessage": "Release"
 	},
@@ -31,9 +22,6 @@
 	},
 	"browse.advanced-filters.persistence-note": {
 		"defaultMessage": "Advanced exclusions are saved across sessions. Opening a shared link with filters will override them."
-	},
-	"browse.filter-results": {
-		"defaultMessage": "Filter results..."
 	},
 	"browse.no-results": {
 		"defaultMessage": "No results found for your query!"
@@ -68,18 +56,6 @@
 	"browse.view-prefix": {
 		"defaultMessage": "View:"
 	},
-	"button.accept": {
-		"defaultMessage": "Accept"
-	},
-	"button.add-another": {
-		"defaultMessage": "Add another"
-	},
-	"button.add-server-to-instance": {
-		"defaultMessage": "Add server to instance"
-	},
-	"button.analytics": {
-		"defaultMessage": "Analytics"
-	},
 	"button.back": {
 		"defaultMessage": "Back"
 	},
@@ -98,44 +74,17 @@
 	"button.confirm": {
 		"defaultMessage": "Confirm"
 	},
-	"button.continue": {
-		"defaultMessage": "Continue"
-	},
-	"button.copied-to-clipboard": {
-		"defaultMessage": "Copied to clipboard"
-	},
 	"button.copy-filename": {
 		"defaultMessage": "Copy filename"
 	},
 	"button.copy-full-path": {
 		"defaultMessage": "Copy full path"
 	},
-	"button.copy-id": {
-		"defaultMessage": "Copy ID"
-	},
-	"button.copy-link": {
-		"defaultMessage": "Copy link"
-	},
-	"button.copy-permalink": {
-		"defaultMessage": "Copy permanent link"
-	},
-	"button.create-a-project": {
-		"defaultMessage": "Create a project"
-	},
-	"button.decline": {
-		"defaultMessage": "Decline"
-	},
 	"button.disable": {
 		"defaultMessage": "Disable"
 	},
 	"button.download": {
 		"defaultMessage": "Download"
-	},
-	"button.download-files": {
-		"defaultMessage": "Download files"
-	},
-	"button.downloading": {
-		"defaultMessage": "Downloading"
 	},
 	"button.edit": {
 		"defaultMessage": "Edit"
@@ -146,20 +95,11 @@
 	"button.extract": {
 		"defaultMessage": "Extract"
 	},
-	"button.follow": {
-		"defaultMessage": "Follow"
-	},
 	"button.hide-snapshots": {
 		"defaultMessage": "Hide snapshots"
 	},
-	"button.i-understand": {
-		"defaultMessage": "I understand"
-	},
 	"button.install": {
 		"defaultMessage": "Install"
-	},
-	"button.max": {
-		"defaultMessage": "Max"
 	},
 	"button.more-options": {
 		"defaultMessage": "More options"
@@ -167,14 +107,8 @@
 	"button.move": {
 		"defaultMessage": "Move"
 	},
-	"button.next": {
-		"defaultMessage": "Next"
-	},
 	"button.open-folder": {
 		"defaultMessage": "Open folder"
-	},
-	"button.open-in-browser": {
-		"defaultMessage": "Open in browser"
 	},
 	"button.open-in-folder": {
 		"defaultMessage": "Open in folder"
@@ -230,15 +164,6 @@
 	"button.show-file": {
 		"defaultMessage": "Show file"
 	},
-	"button.sign-in": {
-		"defaultMessage": "Sign in"
-	},
-	"button.sign-out": {
-		"defaultMessage": "Sign out"
-	},
-	"button.sign-up": {
-		"defaultMessage": "Sign up"
-	},
 	"button.stop": {
 		"defaultMessage": "Stop"
 	},
@@ -248,20 +173,11 @@
 	"button.switch-version": {
 		"defaultMessage": "Switch version"
 	},
-	"button.unfollow": {
-		"defaultMessage": "Unfollow"
-	},
 	"button.unlink-modpack": {
 		"defaultMessage": "Unlink modpack"
 	},
 	"button.update": {
 		"defaultMessage": "Update"
-	},
-	"button.upload-image": {
-		"defaultMessage": "Upload image"
-	},
-	"collections.label.private": {
-		"defaultMessage": "Private"
 	},
 	"color-picker.hex-value": {
 		"defaultMessage": "{label} hex value"
@@ -308,21 +224,6 @@
 	"content.card.uploaded-file": {
 		"defaultMessage": "Uploaded file"
 	},
-	"content.confirm-bulk-update.admonition-body": {
-		"defaultMessage": "Are you sure you want to update {count, plural, one {# project} other {# projects}} to their latest compatible version? It's recommended to update content one-by-one."
-	},
-	"content.confirm-bulk-update.admonition-header": {
-		"defaultMessage": "Update warning"
-	},
-	"content.confirm-bulk-update.header": {
-		"defaultMessage": "Update projects"
-	},
-	"content.confirm-bulk-update.shift-click-hint": {
-		"defaultMessage": "Hold Shift while clicking \"Update all\" to skip this confirmation in the future."
-	},
-	"content.confirm-bulk-update.update-button": {
-		"defaultMessage": "Update {count, plural, one {# project} other {# projects}}"
-	},
 	"content.confirm-deletion.admonition-body": {
 		"defaultMessage": "Deleting a mod can permanently affect your world and may cause missing content or unexpected issues when it loads again."
 	},
@@ -337,45 +238,6 @@
 	},
 	"content.confirm-disable.header": {
 		"defaultMessage": "Disable {itemType}"
-	},
-	"content.confirm-environment.admonition-title": {
-		"defaultMessage": "This content may be incompatible"
-	},
-	"content.confirm-environment.disable-player-body": {
-		"defaultMessage": "{project} is required on players’ clients. Disabling it may prevent players from using this content correctly."
-	},
-	"content.confirm-environment.disable-player-title": {
-		"defaultMessage": "Disable for players?"
-	},
-	"content.confirm-environment.disable-server-body": {
-		"defaultMessage": "{project} is required on the server. Disabling it may prevent your server from working correctly."
-	},
-	"content.confirm-environment.disable-server-title": {
-		"defaultMessage": "Disable for your server?"
-	},
-	"content.confirm-environment.distant-horizons-server-body": {
-		"defaultMessage": "Distant Horizons can significantly increase CPU usage on your server and cause lag. It's recommended to only keep it enabled on the player side."
-	},
-	"content.confirm-environment.performance-admonition-title": {
-		"defaultMessage": "Performance warning"
-	},
-	"content.confirm-environment.player-body": {
-		"defaultMessage": "{project} isn’t intended to run on players’ clients. Enabling it could cause errors or prevent their game from starting."
-	},
-	"content.confirm-environment.player-title": {
-		"defaultMessage": "Enable for players?"
-	},
-	"content.confirm-environment.required-admonition-title": {
-		"defaultMessage": "This content is required here"
-	},
-	"content.confirm-environment.server-body": {
-		"defaultMessage": "{project} isn’t intended to run on a server. Enabling it could cause errors or prevent your server from starting."
-	},
-	"content.confirm-environment.server-title": {
-		"defaultMessage": "Enable for your server?"
-	},
-	"content.confirm-environment.singleplayer-body": {
-		"defaultMessage": "{project} is intended for singleplayer. Enabling it on your server could cause errors or prevent your server from starting."
 	},
 	"content.confirm-modpack-update.admonition-body": {
 		"defaultMessage": "{action, select, downgrade {Downgrading} other {Updating}} may cause compatibility issues. Mods or content you added on top of the modpack will be kept, but may not be compatible with the new version."
@@ -527,41 +389,8 @@
 	"content.diff-modal.updated-count": {
 		"defaultMessage": "{count} updated"
 	},
-	"content.enabled-for.description": {
-		"defaultMessage": "Choose where this content is enabled. Use the Actions toggle to enable or disable it entirely."
-	},
-	"content.enabled-for.label": {
-		"defaultMessage": "Enabled for"
-	},
-	"content.enabled-for.not-supported-here": {
-		"defaultMessage": "This content isn't designed to be enabled here."
-	},
-	"content.enabled-for.player": {
-		"defaultMessage": "Player"
-	},
-	"content.enabled-for.player-only-filter": {
-		"defaultMessage": "Player-only"
-	},
-	"content.enabled-for.player-tooltip": {
-		"defaultMessage": "Include this content in the shared instance or .mrpack that players download."
-	},
 	"content.enabled-for.please-wait": {
 		"defaultMessage": "Please wait"
-	},
-	"content.enabled-for.required-here": {
-		"defaultMessage": "This content needs to be enabled here to work correctly."
-	},
-	"content.enabled-for.server": {
-		"defaultMessage": "Server"
-	},
-	"content.enabled-for.server-and-player": {
-		"defaultMessage": "Server and player"
-	},
-	"content.enabled-for.server-only-filter": {
-		"defaultMessage": "Server-only"
-	},
-	"content.enabled-for.server-tooltip": {
-		"defaultMessage": "Install this content on your server."
 	},
 	"content.filter.disabled": {
 		"defaultMessage": "Disabled"
@@ -653,14 +482,8 @@
 	"content.metadata-filter.warning.client-only-dependency-on-server": {
 		"defaultMessage": "Client-only mod on server"
 	},
-	"content.metadata-filter.warning.compatibility-unknown": {
-		"defaultMessage": "Compatibility unknown"
-	},
 	"content.metadata-filter.warning.requires-client-only-dependency": {
 		"defaultMessage": "Needs client-only mod"
-	},
-	"content.metadata-filter.warning.server-only": {
-		"defaultMessage": "Server-only content"
 	},
 	"content.metadata-filter.warnings": {
 		"defaultMessage": "Warnings"
@@ -918,7 +741,7 @@
 		"defaultMessage": "Start from a mod or modpack"
 	},
 	"creation-flow.modal.setup-type.option.upload-modpack.description": {
-		"defaultMessage": "Install a modpack from an .mrpack file on your device."
+		"defaultMessage": "Install a modpack from a modpack file on your device."
 	},
 	"creation-flow.modal.setup-type.option.upload-modpack.title": {
 		"defaultMessage": "Upload a modpack"
@@ -931,33 +754,6 @@
 	},
 	"creation-flow.title.import-instance": {
 		"defaultMessage": "Import instance"
-	},
-	"empty-state.upload-versions.description": {
-		"defaultMessage": "Come back once you've uploaded your versions."
-	},
-	"external-project-license-status.no": {
-		"defaultMessage": "No"
-	},
-	"external-project-license-status.permanent-no": {
-		"defaultMessage": "Permanent no"
-	},
-	"external-project-license-status.unidentified": {
-		"defaultMessage": "Unidentified"
-	},
-	"external-project-license-status.with-attribution": {
-		"defaultMessage": "With attribution"
-	},
-	"external-project-license-status.with-attribution-and-source": {
-		"defaultMessage": "With attribution and source"
-	},
-	"external-project-license-status.yes": {
-		"defaultMessage": "Yes"
-	},
-	"file-button.file-too-large.description": {
-		"defaultMessage": "File {filename} is too big. The maximum file size is {maxSize}."
-	},
-	"file-button.file-too-large.title": {
-		"defaultMessage": "File too large"
 	},
 	"files.conflict-modal.header": {
 		"defaultMessage": "Extract summary"
@@ -1274,84 +1070,6 @@
 	"filter-bar.select-all": {
 		"defaultMessage": "Select all"
 	},
-	"form.label.address-line": {
-		"defaultMessage": "Address line"
-	},
-	"form.label.address-line-2": {
-		"defaultMessage": "Address line 2 (optional)"
-	},
-	"form.label.amount": {
-		"defaultMessage": "Amount"
-	},
-	"form.label.bank-name": {
-		"defaultMessage": "Bank name"
-	},
-	"form.label.business-name": {
-		"defaultMessage": "Business name"
-	},
-	"form.label.city": {
-		"defaultMessage": "City"
-	},
-	"form.label.country": {
-		"defaultMessage": "Country"
-	},
-	"form.label.date-of-birth": {
-		"defaultMessage": "Date of birth"
-	},
-	"form.label.email": {
-		"defaultMessage": "Email"
-	},
-	"form.label.first-name": {
-		"defaultMessage": "First name"
-	},
-	"form.label.last-name": {
-		"defaultMessage": "Last name"
-	},
-	"form.label.postal-code": {
-		"defaultMessage": "Postal code/ZIP code"
-	},
-	"form.label.state-province": {
-		"defaultMessage": "State/province"
-	},
-	"form.placeholder.address": {
-		"defaultMessage": "Enter address"
-	},
-	"form.placeholder.address-2": {
-		"defaultMessage": "Apartment, suite, etc."
-	},
-	"form.placeholder.amount": {
-		"defaultMessage": "Enter amount"
-	},
-	"form.placeholder.bank-name": {
-		"defaultMessage": "Enter bank name"
-	},
-	"form.placeholder.bank-name-dropdown": {
-		"defaultMessage": "Select bank name"
-	},
-	"form.placeholder.business-name": {
-		"defaultMessage": "Enter business name"
-	},
-	"form.placeholder.city": {
-		"defaultMessage": "Enter city"
-	},
-	"form.placeholder.country": {
-		"defaultMessage": "Select country"
-	},
-	"form.placeholder.email": {
-		"defaultMessage": "Enter email address"
-	},
-	"form.placeholder.first-name": {
-		"defaultMessage": "Enter first name"
-	},
-	"form.placeholder.last-name": {
-		"defaultMessage": "Enter last name"
-	},
-	"form.placeholder.postal-code": {
-		"defaultMessage": "Enter postal code"
-	},
-	"form.placeholder.state": {
-		"defaultMessage": "Enter state/province"
-	},
 	"format.bytes.0": {
 		"defaultMessage": "{count, plural, one {# byte} other {# bytes}}"
 	},
@@ -1390,18 +1108,6 @@
 	},
 	"header.category.resolutions": {
 		"defaultMessage": "Resolution"
-	},
-	"icon-select.edit": {
-		"defaultMessage": "Edit icon"
-	},
-	"icon-select.remove": {
-		"defaultMessage": "Remove icon"
-	},
-	"icon-select.replace": {
-		"defaultMessage": "Replace icon"
-	},
-	"icon-select.select": {
-		"defaultMessage": "Select icon"
 	},
 	"image-viewer.close": {
 		"defaultMessage": "Close"
@@ -1508,20 +1214,8 @@
 	"input.search-version.placeholder": {
 		"defaultMessage": "Search version..."
 	},
-	"input.search.placeholder": {
-		"defaultMessage": "Search..."
-	},
 	"input.select-version.placeholder": {
 		"defaultMessage": "Select version"
-	},
-	"input.view.gallery": {
-		"defaultMessage": "Gallery view"
-	},
-	"input.view.grid": {
-		"defaultMessage": "Grid view"
-	},
-	"input.view.list": {
-		"defaultMessage": "Rows view"
 	},
 	"installation-settings.aria.select-game-version": {
 		"defaultMessage": "Select game version"
@@ -2024,35 +1718,17 @@
 	"instances.updater-modal.warning-app": {
 		"defaultMessage": "Updating can break your instance. Review version changelogs and back up first."
 	},
-	"instances.updater-modal.warning-web": {
-		"defaultMessage": "Updating can break your world. Review version changelogs and back up first."
-	},
 	"label.actions": {
 		"defaultMessage": "Actions"
 	},
-	"label.available": {
-		"defaultMessage": "{amount} available."
-	},
 	"label.changelog": {
 		"defaultMessage": "Changelog"
-	},
-	"label.changes-saved": {
-		"defaultMessage": "Changes saved"
 	},
 	"label.client-only-dependency-on-server-warning": {
 		"defaultMessage": "This client-only mod was installed on the server as a dependency and may prevent the server from starting."
 	},
 	"label.client-only-mod-on-server-warning": {
 		"defaultMessage": "This client-only mod is installed on the server and may prevent the server from starting."
-	},
-	"label.collections": {
-		"defaultMessage": "Collections"
-	},
-	"label.confirm-password": {
-		"defaultMessage": "Confirm password"
-	},
-	"label.content": {
-		"defaultMessage": "Content"
 	},
 	"label.copied-filename": {
 		"defaultMessage": "Copied filename"
@@ -2062,12 +1738,6 @@
 	},
 	"label.create-failed": {
 		"defaultMessage": "Create failed"
-	},
-	"label.created-ago": {
-		"defaultMessage": "Created {ago}"
-	},
-	"label.dashboard": {
-		"defaultMessage": "Dashboard"
 	},
 	"label.delete": {
 		"defaultMessage": "Delete"
@@ -2084,47 +1754,14 @@
 	"label.details": {
 		"defaultMessage": "Details"
 	},
-	"label.discover-content": {
-		"defaultMessage": "Discover content"
-	},
-	"label.done": {
-		"defaultMessage": "Done"
-	},
-	"label.download-failed": {
-		"defaultMessage": "Download failed"
-	},
-	"label.email": {
-		"defaultMessage": "Email"
-	},
-	"label.email-username": {
-		"defaultMessage": "Email or username"
-	},
-	"label.error": {
-		"defaultMessage": "Error"
-	},
-	"label.explanation": {
-		"defaultMessage": "Explanation"
-	},
 	"label.extract-failed": {
 		"defaultMessage": "Extract failed"
-	},
-	"label.filter-by": {
-		"defaultMessage": "Filter by"
-	},
-	"label.filters": {
-		"defaultMessage": "Filters"
-	},
-	"label.followed-projects": {
-		"defaultMessage": "Followed projects"
 	},
 	"label.game-version": {
 		"defaultMessage": "Game version"
 	},
 	"label.hide-installed-content": {
 		"defaultMessage": "Hide content already installed"
-	},
-	"label.hide-selected-content": {
-		"defaultMessage": "Hide selected content"
 	},
 	"label.installation-info": {
 		"defaultMessage": "Installation info"
@@ -2144,62 +1781,23 @@
 	"label.loading": {
 		"defaultMessage": "Loading..."
 	},
-	"label.moderation": {
-		"defaultMessage": "Moderation"
-	},
 	"label.modpack": {
 		"defaultMessage": "Modpack"
 	},
 	"label.move-failed": {
 		"defaultMessage": "Move failed"
 	},
-	"label.no": {
-		"defaultMessage": "No"
-	},
 	"label.no-items": {
 		"defaultMessage": "No items"
-	},
-	"label.notifications": {
-		"defaultMessage": "Notifications"
 	},
 	"label.or": {
 		"defaultMessage": "or"
 	},
-	"label.password": {
-		"defaultMessage": "Password"
-	},
-	"label.permissions": {
-		"defaultMessage": "Permissions"
-	},
-	"label.plan-custom": {
-		"defaultMessage": "Custom"
-	},
-	"label.plan-large": {
-		"defaultMessage": "Large"
-	},
-	"label.plan-medium": {
-		"defaultMessage": "Medium"
-	},
-	"label.plan-small": {
-		"defaultMessage": "Small"
-	},
-	"label.plan-unknown": {
-		"defaultMessage": "Unknown"
-	},
 	"label.platform": {
 		"defaultMessage": "Platform"
 	},
-	"label.played": {
-		"defaultMessage": "Played {ago}"
-	},
 	"label.project": {
 		"defaultMessage": "Project"
-	},
-	"label.public": {
-		"defaultMessage": "Public"
-	},
-	"label.rejected": {
-		"defaultMessage": "Rejected"
 	},
 	"label.rename-failed": {
 		"defaultMessage": "Rename failed"
@@ -2207,35 +1805,14 @@
 	"label.requires-client-only-dependency-warning": {
 		"defaultMessage": "This mod requires a client-only dependency and may prevent the server from starting."
 	},
-	"label.rewards-program-terms-agreement": {
-		"defaultMessage": "I agree to the <terms-link>Rewards Program Terms</terms-link>"
-	},
 	"label.saved": {
 		"defaultMessage": "Saved"
-	},
-	"label.scopes": {
-		"defaultMessage": "Scopes"
-	},
-	"label.search": {
-		"defaultMessage": "Search"
 	},
 	"label.select-all": {
 		"defaultMessage": "Select all"
 	},
-	"label.selected": {
-		"defaultMessage": "Selected"
-	},
 	"label.selection-actions": {
 		"defaultMessage": "Selection actions"
-	},
-	"label.server": {
-		"defaultMessage": "Server"
-	},
-	"label.server-only": {
-		"defaultMessage": "Server only"
-	},
-	"label.servers": {
-		"defaultMessage": "Servers"
 	},
 	"label.settings": {
 		"defaultMessage": "Settings"
@@ -2246,17 +1823,8 @@
 	"label.sort-by": {
 		"defaultMessage": "Sort by: "
 	},
-	"label.success": {
-		"defaultMessage": "Success"
-	},
-	"label.title": {
-		"defaultMessage": "Title"
-	},
 	"label.unknown": {
 		"defaultMessage": "Unknown"
-	},
-	"label.unlisted": {
-		"defaultMessage": "Unlisted"
 	},
 	"label.update-available": {
 		"defaultMessage": "Update available"
@@ -2267,26 +1835,11 @@
 	"label.upload-failed": {
 		"defaultMessage": "Upload failed"
 	},
-	"label.username": {
-		"defaultMessage": "Username"
-	},
-	"label.validating": {
-		"defaultMessage": "Validating"
-	},
 	"label.version": {
 		"defaultMessage": "Version"
 	},
 	"label.view": {
 		"defaultMessage": "View"
-	},
-	"label.visibility": {
-		"defaultMessage": "Visibility"
-	},
-	"label.visit-your-profile": {
-		"defaultMessage": "Visit your profile"
-	},
-	"label.yes": {
-		"defaultMessage": "Yes"
 	},
 	"locale.cs-CZ": {
 		"defaultMessage": "Czech"
@@ -2384,153 +1937,6 @@
 	"locale.zh-TW": {
 		"defaultMessage": "Chinese (Traditional)"
 	},
-	"markdown-editor.default-image-alt-text": {
-		"defaultMessage": "Replace this with a description"
-	},
-	"markdown-editor.error-label": {
-		"defaultMessage": "Error"
-	},
-	"markdown-editor.image-modal.description-field.description": {
-		"defaultMessage": "Describe the image completely as you would to someone who could not see the image."
-	},
-	"markdown-editor.image-modal.description-field.placeholder": {
-		"defaultMessage": "Describe the image..."
-	},
-	"markdown-editor.image-modal.description-field.title": {
-		"defaultMessage": "Description (alt text)"
-	},
-	"markdown-editor.image-modal.header": {
-		"defaultMessage": "Insert image"
-	},
-	"markdown-editor.image-modal.upload-mode.label": {
-		"defaultMessage": "Image source"
-	},
-	"markdown-editor.image-modal.upload-mode.link": {
-		"defaultMessage": "Link"
-	},
-	"markdown-editor.image-modal.upload-mode.upload": {
-		"defaultMessage": "Upload"
-	},
-	"markdown-editor.image-modal.upload.prompt": {
-		"defaultMessage": "Drag and drop to upload or click to select file"
-	},
-	"markdown-editor.image-modal.url-field.placeholder": {
-		"defaultMessage": "Enter the image URL..."
-	},
-	"markdown-editor.insert-button": {
-		"defaultMessage": "Insert"
-	},
-	"markdown-editor.link-modal.header": {
-		"defaultMessage": "Insert link"
-	},
-	"markdown-editor.link-modal.label-field.placeholder": {
-		"defaultMessage": "Enter label..."
-	},
-	"markdown-editor.link-modal.label-field.title": {
-		"defaultMessage": "Label"
-	},
-	"markdown-editor.link-modal.url-field.placeholder": {
-		"defaultMessage": "Enter the link's URL..."
-	},
-	"markdown-editor.markdown-formatting-support": {
-		"defaultMessage": "This editor supports <markdown-link>Markdown formatting</markdown-link>."
-	},
-	"markdown-editor.max-length.label": {
-		"defaultMessage": "Max length:"
-	},
-	"markdown-editor.max-length.unlimited": {
-		"defaultMessage": "Unlimited"
-	},
-	"markdown-editor.max-length.value": {
-		"defaultMessage": "{currentLength}/{maxLength}"
-	},
-	"markdown-editor.placeholder": {
-		"defaultMessage": "Write something..."
-	},
-	"markdown-editor.preview-label": {
-		"defaultMessage": "Preview"
-	},
-	"markdown-editor.preview-toggle.label": {
-		"defaultMessage": "Preview"
-	},
-	"markdown-editor.toolbar.bold": {
-		"defaultMessage": "Bold"
-	},
-	"markdown-editor.toolbar.bulleted-list": {
-		"defaultMessage": "Bulleted list"
-	},
-	"markdown-editor.toolbar.code": {
-		"defaultMessage": "Code"
-	},
-	"markdown-editor.toolbar.heading-1": {
-		"defaultMessage": "Heading 1"
-	},
-	"markdown-editor.toolbar.heading-2": {
-		"defaultMessage": "Heading 2"
-	},
-	"markdown-editor.toolbar.heading-3": {
-		"defaultMessage": "Heading 3"
-	},
-	"markdown-editor.toolbar.image": {
-		"defaultMessage": "Image"
-	},
-	"markdown-editor.toolbar.italic": {
-		"defaultMessage": "Italic"
-	},
-	"markdown-editor.toolbar.link": {
-		"defaultMessage": "Link"
-	},
-	"markdown-editor.toolbar.ordered-list": {
-		"defaultMessage": "Ordered list"
-	},
-	"markdown-editor.toolbar.quote": {
-		"defaultMessage": "Quote"
-	},
-	"markdown-editor.toolbar.spoiler": {
-		"defaultMessage": "Spoiler"
-	},
-	"markdown-editor.toolbar.strikethrough": {
-		"defaultMessage": "Strikethrough"
-	},
-	"markdown-editor.toolbar.video": {
-		"defaultMessage": "Video"
-	},
-	"markdown-editor.upload-error.no-file": {
-		"defaultMessage": "No file provided"
-	},
-	"markdown-editor.upload-error.no-handler": {
-		"defaultMessage": "No image upload handler provided"
-	},
-	"markdown-editor.url-label": {
-		"defaultMessage": "URL"
-	},
-	"markdown-editor.url-validation-error.blocked-domain": {
-		"defaultMessage": "Invalid URL. This domain is not allowed."
-	},
-	"markdown-editor.url-validation-error.malformed": {
-		"defaultMessage": "Invalid URL. Make sure the URL is well-formed."
-	},
-	"markdown-editor.url-validation-error.unsupported-protocol": {
-		"defaultMessage": "Unsupported protocol. Use http or https."
-	},
-	"markdown-editor.video-embed.title": {
-		"defaultMessage": "YouTube video player"
-	},
-	"markdown-editor.video-modal.header": {
-		"defaultMessage": "Insert YouTube video"
-	},
-	"markdown-editor.video-modal.url-field.description": {
-		"defaultMessage": "Enter a valid link to a YouTube video."
-	},
-	"markdown-editor.video-modal.url-field.placeholder": {
-		"defaultMessage": "Enter YouTube video URL"
-	},
-	"markdown-editor.video-modal.url-field.title": {
-		"defaultMessage": "YouTube video URL"
-	},
-	"notification.error.title": {
-		"defaultMessage": "An error occurred"
-	},
 	"notifications.close": {
 		"defaultMessage": "Close"
 	},
@@ -2545,153 +1951,6 @@
 	},
 	"notifications.instance-ready.status": {
 		"defaultMessage": "Installed and ready to play."
-	},
-	"ui.component.badge.label.accepted": {
-		"defaultMessage": "Accepted"
-	},
-	"ui.component.badge.label.approved": {
-		"defaultMessage": "Approved"
-	},
-	"ui.component.badge.label.archived": {
-		"defaultMessage": "Archived"
-	},
-	"ui.component.badge.label.closed": {
-		"defaultMessage": "Closed"
-	},
-	"ui.component.badge.label.creator": {
-		"defaultMessage": "Creator"
-	},
-	"ui.component.badge.label.draft": {
-		"defaultMessage": "Draft"
-	},
-	"ui.component.badge.label.failed": {
-		"defaultMessage": "Failed"
-	},
-	"ui.component.badge.label.listed": {
-		"defaultMessage": "Public"
-	},
-	"ui.component.badge.label.moderator": {
-		"defaultMessage": "Moderator"
-	},
-	"ui.component.badge.label.pending": {
-		"defaultMessage": "Pending"
-	},
-	"ui.component.badge.label.private": {
-		"defaultMessage": "Private"
-	},
-	"ui.component.badge.label.processed": {
-		"defaultMessage": "Processed"
-	},
-	"ui.component.badge.label.rejected": {
-		"defaultMessage": "Rejected"
-	},
-	"ui.component.badge.label.returned": {
-		"defaultMessage": "Returned"
-	},
-	"ui.component.badge.label.safe": {
-		"defaultMessage": "Pass"
-	},
-	"ui.component.badge.label.scheduled": {
-		"defaultMessage": "Scheduled"
-	},
-	"ui.component.badge.label.staff-team": {
-		"defaultMessage": "Staff"
-	},
-	"ui.component.badge.label.under-review": {
-		"defaultMessage": "Under review"
-	},
-	"ui.component.badge.label.unlisted": {
-		"defaultMessage": "Unlisted"
-	},
-	"ui.component.badge.label.unsafe": {
-		"defaultMessage": "Fail"
-	},
-	"ui.component.badge.label.withheld": {
-		"defaultMessage": "Unlisted by staff"
-	},
-	"ui.component.copy.action.copy": {
-		"defaultMessage": "Copy code to clipboard"
-	},
-	"ui.component.environment-indicator.label.client": {
-		"defaultMessage": "Client"
-	},
-	"ui.component.environment-indicator.label.client-and-server": {
-		"defaultMessage": "Client and server"
-	},
-	"ui.component.environment-indicator.label.client-or-server": {
-		"defaultMessage": "Client or server"
-	},
-	"ui.component.environment-indicator.label.server": {
-		"defaultMessage": "Server"
-	},
-	"ui.component.environment-indicator.label.type": {
-		"defaultMessage": "A {type}"
-	},
-	"ui.component.environment-indicator.label.unsupported": {
-		"defaultMessage": "Unsupported"
-	},
-	"payment-method.amazon_pay": {
-		"defaultMessage": "Amazon Pay"
-	},
-	"payment-method.amex": {
-		"defaultMessage": "American Express"
-	},
-	"payment-method.card_display": {
-		"defaultMessage": "{card_brand} ending in {last_four}"
-	},
-	"payment-method.cashapp": {
-		"defaultMessage": "Cash App"
-	},
-	"payment-method.charity": {
-		"defaultMessage": "Charity"
-	},
-	"payment-method.charity-plural": {
-		"defaultMessage": "Charities"
-	},
-	"payment-method.diners": {
-		"defaultMessage": "Diners Club"
-	},
-	"payment-method.discover": {
-		"defaultMessage": "Discover"
-	},
-	"payment-method.eftpos": {
-		"defaultMessage": "EFTPOS"
-	},
-	"payment-method.gift-card": {
-		"defaultMessage": "Gift card"
-	},
-	"payment-method.gift-card-plural": {
-		"defaultMessage": "Gift cards"
-	},
-	"payment-method.jcb": {
-		"defaultMessage": "JCB"
-	},
-	"payment-method.mastercard": {
-		"defaultMessage": "Mastercard"
-	},
-	"payment-method.paypal": {
-		"defaultMessage": "PayPal"
-	},
-	"payment-method.paypal_international": {
-		"defaultMessage": "PayPal International"
-	},
-	"payment-method.unionpay": {
-		"defaultMessage": "UnionPay"
-	},
-	"payment-method.unknown": {
-		"defaultMessage": "Unknown payment method"
-	},
-	"payment-method.venmo": {
-		"defaultMessage": "Venmo"
-	},
-	"payment-method.virtual-visa": {
-		"defaultMessage": "Virtual Visa"
-	},
-	"payment-method.virtual-visa-plural": {
-		"defaultMessage": "Virtual Visas"
-	},
-	"payment-method.visa": {
-		"defaultMessage": "Visa"
 	},
 	"project-card.date.published.tooltip": {
 		"defaultMessage": "Published {date}"
@@ -2825,9 +2084,6 @@
 	"project.about.compatibility.title": {
 		"defaultMessage": "Compatibility"
 	},
-	"project.about.creators.organization": {
-		"defaultMessage": "Organization"
-	},
 	"project.about.creators.owner": {
 		"defaultMessage": "Project owner"
 	},
@@ -2890,48 +2146,6 @@
 	},
 	"project.about.tags.title": {
 		"defaultMessage": "Tags"
-	},
-	"project.disclosure.advertising.title": {
-		"defaultMessage": "Contains advertising"
-	},
-	"project.disclosure.ai-functionality.title": {
-		"defaultMessage": "Generative AI functionality"
-	},
-	"project.disclosure.ai-generated-content.title": {
-		"defaultMessage": "Contains AI-generated {types}"
-	},
-	"project.disclosure.ai-generated-content.use.assets": {
-		"defaultMessage": "assets"
-	},
-	"project.disclosure.ai-generated-content.use.code": {
-		"defaultMessage": "code"
-	},
-	"project.disclosure.ai-generated-content.use.content": {
-		"defaultMessage": "content"
-	},
-	"project.disclosure.ai-generated-content.use.text": {
-		"defaultMessage": "text"
-	},
-	"project.disclosure.derivative-work.show-fewer": {
-		"defaultMessage": "Show fewer"
-	},
-	"project.disclosure.derivative-work.show-more": {
-		"defaultMessage": "Show {count} more"
-	},
-	"project.disclosure.derivative-work.title": {
-		"defaultMessage": "This is a derivative work of:"
-	},
-	"project.disclosure.paid-features.title": {
-		"defaultMessage": "Contains paid features"
-	},
-	"project.disclosure.photosensitivity.title": {
-		"defaultMessage": "Photosensitivity warning"
-	},
-	"project.disclosure.system-interactions.title": {
-		"defaultMessage": "Contains external system interactions"
-	},
-	"project.disclosure.telemetry.title": {
-		"defaultMessage": "Contains {consent, select, opt_in {opt-in telemetry} opt_out {opt-out telemetry} always_active {always-active telemetry} other {telemetry}}"
 	},
 	"project.download-count-tooltip": {
 		"defaultMessage": "{count, number} {count, plural, one {download} other {downloads}}"
@@ -3002,9 +2216,6 @@
 	"project.environment.unknown.title": {
 		"defaultMessage": "Unknown environment"
 	},
-	"project.follower-count-tooltip": {
-		"defaultMessage": "{count, number} {count, plural, one {follower} other {followers}}"
-	},
 	"project.license.error": {
 		"defaultMessage": "License text could not be retrieved."
 	},
@@ -3014,194 +2225,23 @@
 	"project.license.title": {
 		"defaultMessage": "License"
 	},
-	"project.online-player-count": {
-		"defaultMessage": "{count, number} online"
-	},
-	"project.online-player-count.tooltip": {
-		"defaultMessage": "{count} {countPlural, plural, one {player} other {players}} online"
-	},
-	"project.recent-plays": {
-		"defaultMessage": "{count} {countPlural, plural, one {recent play} other {recent plays}}"
-	},
-	"project.recent-plays.tooltip": {
-		"defaultMessage": "{count} {countPlural, plural, one {recent play} other {recent plays}} from the content library in the past 2 weeks"
-	},
-	"project.settings.analytics.title": {
-		"defaultMessage": "Analytics"
-	},
-	"project.settings.content.title": {
-		"defaultMessage": "Content"
-	},
-	"project.settings.description.title": {
-		"defaultMessage": "Description"
-	},
-	"project.settings.disclosures.ai.types-assets": {
-		"defaultMessage": "Assets"
-	},
-	"project.settings.disclosures.ai.types-code": {
-		"defaultMessage": "Code"
-	},
-	"project.settings.disclosures.ai.types-text": {
-		"defaultMessage": "Text"
-	},
-	"project.settings.disclosures.telemetry.consent-always-active": {
-		"defaultMessage": "Always active"
-	},
-	"project.settings.disclosures.telemetry.consent-opt-in": {
-		"defaultMessage": "Opt-in"
-	},
-	"project.settings.disclosures.telemetry.consent-opt-out": {
-		"defaultMessage": "Opt-out"
-	},
-	"project.settings.disclosures.title": {
-		"defaultMessage": "Disclosures"
-	},
-	"project.settings.environment.bulk.apply-button": {
-		"defaultMessage": "Apply to all versions"
-	},
-	"project.settings.environment.bulk.description": {
-		"defaultMessage": "This will replace the environment on every version of this project."
-	},
-	"project.settings.environment.bulk.title": {
-		"defaultMessage": "Apply environment to all versions"
-	},
-	"project.settings.environment.client_and_server.description": {
-		"defaultMessage": "Has some functionality on both the client and server, even if only partially."
-	},
-	"project.settings.environment.client_and_server.optional_both.title": {
-		"defaultMessage": "Optional on both, works the same if installed on either side"
-	},
-	"project.settings.environment.client_and_server.optional_both_prefers_both.title": {
-		"defaultMessage": "Optional on both, works best when installed on both sides"
-	},
-	"project.settings.environment.client_and_server.optional_client.title": {
-		"defaultMessage": "Optional on client"
-	},
-	"project.settings.environment.client_and_server.optional_server.title": {
-		"defaultMessage": "Optional on server"
-	},
-	"project.settings.environment.client_and_server.required_both.title": {
-		"defaultMessage": "Required on both"
-	},
 	"project.settings.environment.client_and_server.title": {
 		"defaultMessage": "Client and server"
-	},
-	"project.settings.environment.client_only.description": {
-		"defaultMessage": "All functionality is done client-side and is compatible with vanilla servers."
 	},
 	"project.settings.environment.client_only.title": {
 		"defaultMessage": "Client-side only"
 	},
-	"project.settings.environment.modal.title": {
-		"defaultMessage": "Edit project environment"
-	},
-	"project.settings.environment.notice.missing-env.description": {
-		"defaultMessage": "Your project is missing environment metadata, please select the appropriate option below."
-	},
-	"project.settings.environment.notice.missing-env.title": {
-		"defaultMessage": "Please select an environment for your project"
-	},
-	"project.settings.environment.notice.multiple-environments.description": {
-		"defaultMessage": "Different versions of your project have different environments selected, so you can't edit them globally at this time."
-	},
-	"project.settings.environment.notice.multiple-environments.title": {
-		"defaultMessage": "Your project has multiple environments"
-	},
-	"project.settings.environment.notice.review-options.description": {
-		"defaultMessage": "We've just overhauled the Environments system on the platform and new options are now available. Please ensure the correct option is selected below and then click 'Verify' when you're done!"
-	},
-	"project.settings.environment.notice.review-options.title": {
-		"defaultMessage": "Please review the options below"
-	},
-	"project.settings.environment.notice.wrong-project-type.description": {
-		"defaultMessage": "Only mod or modpack projects can have environment metadata."
-	},
-	"project.settings.environment.notice.wrong-project-type.title": {
-		"defaultMessage": "This project type does not support environment metadata"
-	},
-	"project.settings.environment.server_only.dedicated_only.title": {
-		"defaultMessage": "Dedicated server only"
-	},
-	"project.settings.environment.server_only.description": {
-		"defaultMessage": "All functionality is done server-side and is compatible with vanilla clients."
-	},
-	"project.settings.environment.server_only.supports_singleplayer.title": {
-		"defaultMessage": "Works in singleplayer too"
-	},
 	"project.settings.environment.server_only.title": {
 		"defaultMessage": "Server-side only"
-	},
-	"project.settings.environment.singleplayer.description": {
-		"defaultMessage": "Only functions in Singleplayer or when not connected to a Multiplayer server."
 	},
 	"project.settings.environment.singleplayer.title": {
 		"defaultMessage": "Singleplayer only"
 	},
-	"project.settings.environment.suboption.accessibility-option-label": {
-		"defaultMessage": "{title}: {description}"
-	},
-	"project.settings.environment.suboption.accessibility-suboption-group-label": {
-		"defaultMessage": "Suboptions of {option}"
-	},
 	"project.settings.environment.title": {
 		"defaultMessage": "Environment"
 	},
-	"project.settings.environment.verification.verify-button": {
-		"defaultMessage": "Verify"
-	},
-	"project.settings.environment.verification.verify-text": {
-		"defaultMessage": "Verify that this project's environment is set correctly."
-	},
-	"project.settings.gallery.title": {
-		"defaultMessage": "Gallery"
-	},
-	"project.settings.general.title": {
-		"defaultMessage": "General"
-	},
-	"project.settings.license.title": {
-		"defaultMessage": "License"
-	},
-	"project.settings.links.title": {
-		"defaultMessage": "Links"
-	},
-	"project.settings.members.title": {
-		"defaultMessage": "Members"
-	},
-	"project.settings.notice.no-permission.description": {
-		"defaultMessage": "You don't have permission to edit this."
-	},
-	"project.settings.notice.no-permission.title": {
-		"defaultMessage": "No permission"
-	},
-	"project.settings.server.title": {
-		"defaultMessage": "Server"
-	},
-	"project.settings.tags.title": {
-		"defaultMessage": "Tags"
-	},
-	"project.settings.upload.title": {
-		"defaultMessage": "Upload"
-	},
-	"project.settings.versions.permissions": {
-		"defaultMessage": "Permissions"
-	},
-	"project.settings.versions.title": {
-		"defaultMessage": "Versions"
-	},
-	"project.settings.view.title": {
-		"defaultMessage": "View"
-	},
 	"project.stats.downloads-label": {
 		"defaultMessage": "{count, plural, one {download} other {downloads}}"
-	},
-	"project.stats.followers-label": {
-		"defaultMessage": "{count, plural, one {follower} other {followers}}"
-	},
-	"project.status.archived.body": {
-		"defaultMessage": "{title} will not receive any further updates unless the author decides to unarchive the project."
-	},
-	"project.status.archived.header": {
-		"defaultMessage": "{title} has been archived"
 	},
 	"project.versions.channel.alpha.symbol": {
 		"defaultMessage": "A"
@@ -3230,9 +2270,6 @@
 	"project.versions.version.withheld.tooltip": {
 		"defaultMessage": "Version withheld due to missing permissions"
 	},
-	"project.versions.withheld-versions-warning.resolve-button": {
-		"defaultMessage": "Resolve"
-	},
 	"project.visibility.archived": {
 		"defaultMessage": "Archived"
 	},
@@ -3259,45 +2296,6 @@
 	},
 	"project.visibility.unlisted": {
 		"defaultMessage": "Unlisted"
-	},
-	"project.visibility.unlisted-by-staff": {
-		"defaultMessage": "Unlisted by staff"
-	},
-	"report.item-type.content": {
-		"defaultMessage": "content"
-	},
-	"report.item-type.project": {
-		"defaultMessage": "project"
-	},
-	"report.item-type.user": {
-		"defaultMessage": "user"
-	},
-	"report.item-type.version": {
-		"defaultMessage": "version"
-	},
-	"report.type.ai-images": {
-		"defaultMessage": "AI-generated images in icon, gallery, or description"
-	},
-	"report.type.copyright": {
-		"defaultMessage": "Reuploaded work"
-	},
-	"report.type.fully-ai-generated": {
-		"defaultMessage": "Fully AI-generated project"
-	},
-	"report.type.inappropriate": {
-		"defaultMessage": "Inappropriate"
-	},
-	"report.type.malicious": {
-		"defaultMessage": "Malicious"
-	},
-	"report.type.missing-disclosure": {
-		"defaultMessage": "Missing or incorrect disclosure"
-	},
-	"report.type.name-squatting": {
-		"defaultMessage": "Name squatting"
-	},
-	"report.type.spam": {
-		"defaultMessage": "Spam"
 	},
 	"search.filter.dependency_type.any": {
 		"defaultMessage": "Any dependency type"
@@ -3389,36 +2387,6 @@
 	"search.filter_type.advanced": {
 		"defaultMessage": "Advanced exclusions"
 	},
-	"search.filter_type.advanced.disclosure.advertisements": {
-		"defaultMessage": "Advertisements"
-	},
-	"search.filter_type.advanced.disclosure.ai_content": {
-		"defaultMessage": "AI-generated content"
-	},
-	"search.filter_type.advanced.disclosure.ai_content.usage": {
-		"defaultMessage": "AI {usage}"
-	},
-	"search.filter_type.advanced.disclosure.ai_functionality": {
-		"defaultMessage": "Generative AI functionality"
-	},
-	"search.filter_type.advanced.disclosure.archived": {
-		"defaultMessage": "Archived"
-	},
-	"search.filter_type.advanced.disclosure.derivative_work": {
-		"defaultMessage": "Derivative content"
-	},
-	"search.filter_type.advanced.disclosure.epilepsy_triggers": {
-		"defaultMessage": "Photosensitivity triggers"
-	},
-	"search.filter_type.advanced.disclosure.paid_features": {
-		"defaultMessage": "Paid features"
-	},
-	"search.filter_type.advanced.disclosure.system_interactions": {
-		"defaultMessage": "External system interactions"
-	},
-	"search.filter_type.advanced.disclosure.telemetry": {
-		"defaultMessage": "Telemetry"
-	},
 	"search.filter_type.compatible_dependency_project_ids": {
 		"defaultMessage": "Depends on"
 	},
@@ -3464,152 +2432,11 @@
 	"search.filter_type.shader_loader": {
 		"defaultMessage": "Loader"
 	},
-	"search.photosensitivity-warning-modal.body.1": {
-		"defaultMessage": "We cannot guarantee that all content in the library has been labeled appropriately."
-	},
-	"search.photosensitivity-warning-modal.body.2": {
-		"defaultMessage": "Content labels for photosensitivity triggers are self-assigned by the creators who upload their content to the content library. These projects have not gone through any safety testing."
-	},
-	"search.photosensitivity-warning-modal.body.3": {
-		"defaultMessage": "Using any content in the library is at your own risk. Please stay safe! 💚"
-	},
-	"search.photosensitivity-warning-modal.dont-show-again": {
-		"defaultMessage": "Don't show this again"
-	},
-	"search.photosensitivity-warning-modal.title": {
-		"defaultMessage": "Results are not guaranteed to be safe"
-	},
-	"search.server-environment.player-and-server": {
-		"defaultMessage": "Player and server"
-	},
-	"search.server-environment.player-only": {
-		"defaultMessage": "Player only"
-	},
-	"search.server-environment.title": {
-		"defaultMessage": "Environment"
-	},
-	"servers.notice.dismiss": {
-		"defaultMessage": "Dismiss"
-	},
-	"servers.notice.dismissable": {
-		"defaultMessage": "Dismissable"
-	},
-	"servers.notice.heading.attention": {
-		"defaultMessage": "Attention"
-	},
-	"servers.notice.heading.info": {
-		"defaultMessage": "Info"
-	},
-	"servers.notice.level.critical.name": {
-		"defaultMessage": "Critical"
-	},
-	"servers.notice.level.info.name": {
-		"defaultMessage": "Info"
-	},
-	"servers.notice.level.survey.name": {
-		"defaultMessage": "Survey"
-	},
-	"servers.notice.level.warn.name": {
-		"defaultMessage": "Warning"
-	},
-	"servers.notice.undismissable": {
-		"defaultMessage": "Undismissable"
-	},
-	"servers.region.australia": {
-		"defaultMessage": "Australia (Sydney)"
-	},
-	"servers.region.central-europe": {
-		"defaultMessage": "Germany (Limburg)"
-	},
-	"servers.region.north-america-central": {
-		"defaultMessage": "United States (Dallas)"
-	},
-	"servers.region.north-america-east": {
-		"defaultMessage": "United States (Virginia)"
-	},
-	"servers.region.north-america-west": {
-		"defaultMessage": "United States (San Jose)"
-	},
-	"servers.region.southeast-asia": {
-		"defaultMessage": "Singapore"
-	},
-	"servers.region.western-europe": {
-		"defaultMessage": "United Kingdom (Coventry)"
-	},
-	"settings.account.title": {
-		"defaultMessage": "Account and security"
-	},
-	"settings.appearance.title": {
-		"defaultMessage": "Appearance"
-	},
-	"settings.applications.title": {
-		"defaultMessage": "Your applications"
-	},
-	"settings.authorized-apps.title": {
-		"defaultMessage": "Authorized apps"
-	},
-	"settings.billing.title": {
-		"defaultMessage": "Billing and subscriptions"
-	},
-	"settings.display.project-list-layouts.datapack": {
-		"defaultMessage": "Data Packs page"
-	},
-	"settings.display.project-list-layouts.description": {
-		"defaultMessage": "Select your preferred layout for each page that displays project lists."
-	},
-	"settings.display.project-list-layouts.mod": {
-		"defaultMessage": "Mods page"
-	},
-	"settings.display.project-list-layouts.mode.grid": {
-		"defaultMessage": "Grid"
-	},
-	"settings.display.project-list-layouts.mode.rows": {
-		"defaultMessage": "Rows"
-	},
-	"settings.display.project-list-layouts.modpack": {
-		"defaultMessage": "Modpacks page"
-	},
-	"settings.display.project-list-layouts.plugin": {
-		"defaultMessage": "Plugins page"
-	},
-	"settings.display.project-list-layouts.resourcepack": {
-		"defaultMessage": "Resource Packs page"
-	},
-	"settings.display.project-list-layouts.server": {
-		"defaultMessage": "Servers page"
-	},
-	"settings.display.project-list-layouts.shader": {
-		"defaultMessage": "Shaders page"
-	},
-	"settings.display.project-list-layouts.title": {
-		"defaultMessage": "Project list layouts"
-	},
-	"settings.display.project-list-layouts.user": {
-		"defaultMessage": "User profile pages"
-	},
 	"settings.display.sidebar.advanced-rendering.description": {
 		"defaultMessage": "Enables advanced rendering such as blur effects that may cause performance issues without hardware-accelerated rendering."
 	},
 	"settings.display.sidebar.advanced-rendering.title": {
 		"defaultMessage": "Advanced rendering"
-	},
-	"settings.display.sidebar.external-links-new-tab.description": {
-		"defaultMessage": "Make links which go outside of the platform open in a new tab. No matter this setting, links on the same domain and in Markdown descriptions will open in the same tab, and links on ads and edit pages will open in a new tab."
-	},
-	"settings.display.sidebar.external-links-new-tab.title": {
-		"defaultMessage": "Open external links in new tab"
-	},
-	"settings.display.sidebar.left-aligned-content-sidebar.description": {
-		"defaultMessage": "Aligns the sidebar to the left of the page's content."
-	},
-	"settings.display.sidebar.left-aligned-content-sidebar.title": {
-		"defaultMessage": "Left-aligned sidebar on content pages"
-	},
-	"settings.display.sidebar.right-aligned-filters-sidebar.description": {
-		"defaultMessage": "Aligns the filters sidebar to the right of the search results."
-	},
-	"settings.display.sidebar.right-aligned-filters-sidebar.title": {
-		"defaultMessage": "Right-aligned filters sidebar on search pages"
 	},
 	"settings.display.theme.aurora": {
 		"defaultMessage": "Aurora"
@@ -3653,15 +2480,6 @@
 	"settings.display.theme.skyline": {
 		"defaultMessage": "Skyline"
 	},
-	"settings.display.theme.sync-across-devices": {
-		"defaultMessage": "Sync theme across devices"
-	},
-	"settings.display.theme.sync-across-devices.description": {
-		"defaultMessage": "Use this theme everywhere you're signed in. Turn this off to keep a separate theme on this device."
-	},
-	"settings.display.theme.sync-across-devices.sign-in-tooltip": {
-		"defaultMessage": "Sign into the content library to sync theme"
-	},
 	"settings.display.theme.system": {
 		"defaultMessage": "Sync with system"
 	},
@@ -3670,57 +2488,6 @@
 	},
 	"settings.feature-flags.title": {
 		"defaultMessage": "Feature flags"
-	},
-	"settings.form.group.optional": {
-		"defaultMessage": "(optional)"
-	},
-	"settings.language.categories.default": {
-		"defaultMessage": "Standard languages"
-	},
-	"settings.language.categories.search-result": {
-		"defaultMessage": "Search results"
-	},
-	"settings.language.description": {
-		"defaultMessage": "Choose your preferred language for the {platform}. Translations are contributed by volunteers <crowdin-link>on Crowdin</crowdin-link>."
-	},
-	"settings.language.languages.search-field.placeholder": {
-		"defaultMessage": "Search for a language..."
-	},
-	"settings.language.languages.search-results-announcement": {
-		"defaultMessage": "{matches, plural, =0 {No languages match} one {# language matches} other {# languages match}} your search."
-	},
-	"settings.language.languages.search.no-results": {
-		"defaultMessage": "No languages match your search."
-	},
-	"settings.language.platform.app": {
-		"defaultMessage": "app"
-	},
-	"settings.language.platform.site": {
-		"defaultMessage": "site"
-	},
-	"settings.language.title": {
-		"defaultMessage": "Language"
-	},
-	"settings.language.warning": {
-		"defaultMessage": "Changing the {platform} language may cause some content to appear in English if a translation is not available. The {platform} is not yet fully translated, so some content may remain in English for certain languages."
-	},
-	"settings.pats.title": {
-		"defaultMessage": "Personal access tokens"
-	},
-	"settings.profile.navigation-title": {
-		"defaultMessage": "Profile"
-	},
-	"settings.sessions.title": {
-		"defaultMessage": "Sessions"
-	},
-	"settings.social.title": {
-		"defaultMessage": "Social"
-	},
-	"skins.select": {
-		"defaultMessage": "Select skin"
-	},
-	"skins.select-named": {
-		"defaultMessage": "Select {name}"
 	},
 	"tag.category.128x": {
 		"defaultMessage": "128x"
@@ -4145,93 +2912,6 @@
 	"tag.loader.waterfall": {
 		"defaultMessage": "Waterfall"
 	},
-	"time-frame-picker.apply": {
-		"defaultMessage": "Apply"
-	},
-	"time-frame-picker.cancel": {
-		"defaultMessage": "Cancel"
-	},
-	"time-frame-picker.clear-range": {
-		"defaultMessage": "Clear"
-	},
-	"time-frame-picker.custom-range": {
-		"defaultMessage": "Custom fixed date range..."
-	},
-	"time-frame-picker.decrease-amount": {
-		"defaultMessage": "Decrease timeframe amount"
-	},
-	"time-frame-picker.empty-range": {
-		"defaultMessage": "No date range selected."
-	},
-	"time-frame-picker.end-date": {
-		"defaultMessage": "End date"
-	},
-	"time-frame-picker.increase-amount": {
-		"defaultMessage": "Increase timeframe amount"
-	},
-	"time-frame-picker.last-timeframe": {
-		"defaultMessage": "In the last {amount} {unit, select, hours {{amount, plural, one {hour} other {hours}}} days {{amount, plural, one {day} other {days}}} weeks {{amount, plural, one {week} other {weeks}}} months {{amount, plural, one {month} other {months}}} other {days}}"
-	},
-	"time-frame-picker.last-timeframe-prefix": {
-		"defaultMessage": "In the last"
-	},
-	"time-frame-picker.option.all-time": {
-		"defaultMessage": "All time"
-	},
-	"time-frame-picker.option.last-14-days": {
-		"defaultMessage": "Last 14 days"
-	},
-	"time-frame-picker.option.last-180-days": {
-		"defaultMessage": "Last 180 days"
-	},
-	"time-frame-picker.option.last-30-days": {
-		"defaultMessage": "Last 30 days"
-	},
-	"time-frame-picker.option.last-7-days": {
-		"defaultMessage": "Last 7 days"
-	},
-	"time-frame-picker.option.last-90-days": {
-		"defaultMessage": "Last 90 days"
-	},
-	"time-frame-picker.option.today": {
-		"defaultMessage": "Today"
-	},
-	"time-frame-picker.option.year-to-date": {
-		"defaultMessage": "Year to date"
-	},
-	"time-frame-picker.option.yesterday": {
-		"defaultMessage": "Yesterday"
-	},
-	"time-frame-picker.select-timeframe": {
-		"defaultMessage": "Select timeframe"
-	},
-	"time-frame-picker.selected-range": {
-		"defaultMessage": "Selected"
-	},
-	"time-frame-picker.selecting-range": {
-		"defaultMessage": "Selecting"
-	},
-	"time-frame-picker.start-date": {
-		"defaultMessage": "Start date"
-	},
-	"time-frame-picker.timeframe-amount": {
-		"defaultMessage": "Timeframe amount"
-	},
-	"time-frame-picker.timeframe-unit": {
-		"defaultMessage": "Timeframe unit"
-	},
-	"time-frame-picker.unit.days": {
-		"defaultMessage": "days"
-	},
-	"time-frame-picker.unit.hours": {
-		"defaultMessage": "hours"
-	},
-	"time-frame-picker.unit.months": {
-		"defaultMessage": "months"
-	},
-	"time-frame-picker.unit.weeks": {
-		"defaultMessage": "weeks"
-	},
 	"ui.component.unsaved-changes-popup.body": {
 		"defaultMessage": "You have unsaved changes."
 	},
@@ -4369,63 +3049,6 @@
 	},
 	"update-all-modal.warning-server": {
 		"defaultMessage": "We can’t guarantee updates will be safe for your server. Review the changelogs and consider a backup."
-	},
-	"user-restrictions.group.collections": {
-		"defaultMessage": "Collections"
-	},
-	"user-restrictions.group.create-projects": {
-		"defaultMessage": "Create projects"
-	},
-	"user-restrictions.group.edit-projects": {
-		"defaultMessage": "Edit projects"
-	},
-	"user-restrictions.group.organizations": {
-		"defaultMessage": "Organizations"
-	},
-	"user-restrictions.group.profile": {
-		"defaultMessage": "Profile"
-	},
-	"user-restrictions.group.versions": {
-		"defaultMessage": "Versions"
-	},
-	"user-restrictions.scope.collection-create": {
-		"defaultMessage": "Create collections"
-	},
-	"user-restrictions.scope.collection-delete": {
-		"defaultMessage": "Delete collections"
-	},
-	"user-restrictions.scope.collection-write": {
-		"defaultMessage": "Edit collections"
-	},
-	"user-restrictions.scope.organization-create": {
-		"defaultMessage": "Create organizations"
-	},
-	"user-restrictions.scope.organization-delete": {
-		"defaultMessage": "Delete organizations"
-	},
-	"user-restrictions.scope.organization-write": {
-		"defaultMessage": "Edit organizations"
-	},
-	"user-restrictions.scope.project-create": {
-		"defaultMessage": "Create new projects"
-	},
-	"user-restrictions.scope.project-delete": {
-		"defaultMessage": "Delete projects"
-	},
-	"user-restrictions.scope.project-write": {
-		"defaultMessage": "Edit projects, manage team members, and accept invites"
-	},
-	"user-restrictions.scope.user-write": {
-		"defaultMessage": "Edit profile, follow projects, and change preferences"
-	},
-	"user-restrictions.scope.version-create": {
-		"defaultMessage": "Upload new versions"
-	},
-	"user-restrictions.scope.version-delete": {
-		"defaultMessage": "Delete versions and version files"
-	},
-	"user-restrictions.scope.version-write": {
-		"defaultMessage": "Edit versions and add files to versions"
 	},
 	"version.content.name": {
 		"defaultMessage": "Name"

@@ -25,7 +25,6 @@ pub(crate) async fn get_onboarding_checklist(
         SELECT
             has_created_instance,
             has_logged_into_minecraft,
-            has_logged_into_modrinth,
             show_checklist
         FROM onboarding_checklist
         WHERE id = 0
@@ -82,7 +81,6 @@ pub(crate) async fn mark_onboarding_checklist_item(
             AND show_checklist = TRUE
             AND has_created_instance = TRUE
             AND has_logged_into_minecraft = TRUE
-            AND has_logged_into_modrinth = TRUE
         "
     )
     .execute(pool)

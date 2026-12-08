@@ -19,10 +19,6 @@ export async function enqueueUpdateForInstallation(updateRid) {
 	return await invoke('enqueue_update_for_installation', { rid: updateRid })
 }
 
-export async function removeEnqueuedUpdate() {
-	return await invoke('remove_enqueued_update')
-}
-
 export async function setRestartAfterPendingUpdate(should_restart) {
 	return await invoke('set_restart_after_pending_update', { shouldRestart: should_restart })
 }
@@ -42,10 +38,6 @@ export async function openPath(path) {
 
 export async function highlightInFolder(path) {
 	return await invoke('plugin:utils|highlight_in_folder', { path })
-}
-
-export async function showLauncherLogsFolder() {
-	return await invoke('plugin:utils|show_launcher_logs_folder', {})
 }
 
 export async function createInstanceShortcut(instanceName, instanceId, options = {}) {
@@ -77,10 +69,6 @@ export async function showInstanceInFolder(instanceId) {
 export async function highlightModInInstance(instanceId, projectPath) {
 	const fullPath = await get_mod_full_path(instanceId, projectPath)
 	return await highlightInFolder(fullPath)
-}
-
-export async function restartApp() {
-	return await invoke('restart_app')
 }
 
 export const releaseColor = (releaseType) => {

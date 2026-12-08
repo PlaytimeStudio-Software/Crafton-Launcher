@@ -13,13 +13,7 @@ import {
 	sameOptionIds,
 	useAdvancedPrefs,
 } from '#ui/utils/advanced-filter-preferences'
-import type {
-	EnvironmentSearchOverride,
-	FilterType,
-	FilterValue,
-	ProjectType,
-	SortType,
-} from '#ui/utils/search'
+import type { FilterType, FilterValue, ProjectType, SortType } from '#ui/utils/search'
 import { LOADER_FILTER_TYPES, useSearch } from '#ui/utils/search'
 
 import type { BrowseSearchResponse } from '../types'
@@ -32,12 +26,10 @@ export interface UseBrowseSearchOptions {
 		categories: ContentApi.Tags.v2.Category[]
 	}>
 	providedFilters?: ComputedRef<FilterValue[]>
-	environmentOverride?: ComputedRef<EnvironmentSearchOverride | undefined>
 	active?: ComputedRef<boolean>
 	search: (params: string) => Promise<BrowseSearchResponse>
 	persistentQueryParams: string[]
 	getExtraQueryParams?: () => Record<string, string | undefined>
-	maxResultsOptions?: ComputedRef<number[]>
 	displayMode?: Ref<'list' | 'grid' | 'gallery'> | ComputedRef<'list' | 'grid' | 'gallery'>
 }
 
@@ -96,28 +88,11 @@ export function useBrowseSearch(options: UseBrowseSearchOptions): BrowseSearchSt
 		sortTypes,
 		requestParams,
 		createPageParams,
-	} = useSearch(
-		projectTypes,
-		options.tags,
-		options.providedFilters ?? computed(() => []),
-		options.environmentOverride ?? computed(() => undefined),
-	)
+	} = useSearch(projectTypes, options.tags, options.providedFilters ?? computed(() => []))
 
 	const effectiveRequestParams = requestParams
 	const effectiveSortTypes = computed(() => sortTypes)
 	const effectiveCurrentSortType = currentSortType
-
-	const effectiveMaxResultsOptions = computed(
-		() => options.maxResultsOptions?.value ?? [5, 10, 15, 20, 50, 100],
-	)
-
-	watch(effectiveMaxResultsOptions, (opts) => {
-		if (!opts.includes(maxResults.value)) {
-			maxResults.value = opts.reduce((prev, curr) =>
-				Math.abs(curr - maxResults.value) <= Math.abs(prev - maxResults.value) ? curr : prev,
-			)
-		}
-	})
 
 	const effectiveDisplayMode = computed(() => options.displayMode?.value ?? 'list')
 	const effectiveLayout = computed<'list' | 'grid'>(() =>

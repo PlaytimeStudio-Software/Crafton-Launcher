@@ -28,15 +28,8 @@ export interface ContentSource {
 }
 
 export type ClientWarningType = 'retained' | 'depends' | 'environment'
-export type ContentWarningType = ClientWarningType | 'server-only' | 'unknown-environment'
 
-export type ContentSourceKind =
-	| 'local'
-	| 'modrinth_modpack'
-	| 'server_project'
-	| 'modrinth_hosting'
-	| 'imported_modpack'
-	| 'shared_instance'
+export type ContentSourceKind = 'local' | 'modrinth_modpack' | 'server_project' | 'imported_modpack'
 
 export interface ContentActionWarning {
 	admonitionHeader: string
@@ -49,18 +42,6 @@ export interface EmbeddedContentMetadata {
 	version?: string | null
 	icon_path?: string | null
 	icon_url?: string | null
-}
-
-export type ContentSide = 'server' | 'player'
-
-export interface ContentEnabledForState {
-	server: boolean
-	player: boolean
-	locked: boolean
-	lockedTooltip?: string
-	disabledSides?: ContentSide[]
-	warningTooltip?: string | null
-	warningKind?: ContentWarningType | null
 }
 
 export interface ContentCardEmbeddedIcon {
@@ -98,7 +79,6 @@ export interface ContentCardTableItem {
 	hideDelete?: boolean
 	hideSwitchVersion?: boolean
 	overflowOptions?: ButtonMenuOption[]
-	enabledFor?: ContentEnabledForState
 	embeddedIcon?: ContentCardEmbeddedIcon
 }
 

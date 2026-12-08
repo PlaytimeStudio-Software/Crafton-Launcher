@@ -1,4 +1,4 @@
-<!-- @deprecated Use NewModal from @crafton/ui directly. Ads/noblur now handled by injectModalBehavior. -->
+<!-- @deprecated Use NewModal from @crafton/ui directly. Noblur is handled by injectModalBehavior. -->
 <script setup lang="ts">
 import { NewModal as Modal } from '@crafton/ui'
 import { useTemplateRef } from 'vue'
@@ -21,11 +21,6 @@ const props = defineProps({
 		default() {
 			return () => {}
 		},
-	},
-	/** @deprecated No longer used — ads are handled by provideModalBehavior */
-	showAdOnClose: {
-		type: Boolean,
-		default: true,
 	},
 })
 const modal = useTemplateRef('modal')

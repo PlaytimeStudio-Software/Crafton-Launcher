@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "\n            UPDATE settings\n            SET\n                max_concurrent_writes = $1,\n                max_concurrent_downloads = $2,\n                theme = $3,\n                locale = $4,\n                default_page = $5,\n                collapsed_navigation = $6,\n                advanced_rendering = $7,\n                native_decorations = $8,\n                developer_mode = $9,\n                extra_launch_args = jsonb($10),\n                custom_env_vars = jsonb($11),\n                mc_memory_max = $12,\n                mc_force_fullscreen = $13,\n                mc_game_resolution_x = $14,\n                mc_game_resolution_y = $15,\n                hide_on_process_start = $16,\n                hook_pre_launch = $17,\n                hook_wrapper = $18,\n                hook_post_exit = $19,\n                custom_dir = $20,\n                prev_custom_dir = $21,\n                migrated = $22,\n                toggle_sidebar = $23,\n                feature_flags = $24,\n                skipped_update = $25,\n                pending_update_toast_for_version = $26,\n                auto_download_updates = $27,\n                show_files_tab_in_instances = $28,\n                show_worlds_tab_in_instances = $29,\n                show_screenshots_tab_in_instances = $30,\n                version = $31,\n                refocus_on_game_close = $32,\n                compact_instance_cards = $33,\n                show_play_time = $34,\n                warn_on_unknown_modpacks = $35,\n                skip_non_essential_warnings = $36,\n                show_jump_in = $37,\n                always_show_copy_details = $38,\n                hide_installed_modpacks = $39,\n                advanced_filters_collapsed = $40\n            ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 40
+    },
+    "nullable": []
+  },
+  "hash": "39820edb27a73e825e8ddde4b08d1ab73425f1f83eb5bb65daca635b4e71af90"
+}

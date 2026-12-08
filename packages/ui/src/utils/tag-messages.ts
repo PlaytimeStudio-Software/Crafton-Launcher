@@ -651,14 +651,6 @@ export function getTagMessage(
 	}
 }
 
-export function getLoaderMessage(loader: string) {
-	return getTagMessage(loader, 'loader')
-}
-
-export function getCategoryMessage(category: string) {
-	return getTagMessage(category, 'category')
-}
-
 export function getCategoryHeaderMessage(header: string): MessageDescriptor | undefined {
 	return lookupMessage(categoryHeaderMessages, header)
 }

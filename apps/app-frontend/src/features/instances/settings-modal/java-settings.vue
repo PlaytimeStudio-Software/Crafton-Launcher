@@ -72,7 +72,7 @@ watch(
 	(newPath) => {
 		if (newPath) {
 			if (!hasInitialized) {
-				testJavaInstallation(newPath, null, false)
+				testJavaInstallation(newPath, null)
 				hasInitialized = true
 			} else {
 				testJavaInstallationDebounced(newPath, null)
@@ -282,7 +282,7 @@ const messages = defineMessages({
 											: undefined,
 									}"
 									class="!text-[var(--legacy-button-color,var(--color-base))] [&>svg]:!text-[var(--legacy-button-color,var(--color-primary))]"
-									@click="testJavaInstallation(activePath, null, true)"
+									@click="testJavaInstallation(activePath, null)"
 									@mouseenter="hoveringTest = true"
 									@mouseleave="hoveringTest = false"
 								>

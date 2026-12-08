@@ -1,4 +1,4 @@
-<!-- @deprecated Use ConfirmModal from @crafton/ui directly. Ads/noblur now handled by injectModalBehavior. -->
+<!-- @deprecated Use ConfirmModal from @crafton/ui directly. Noblur is handled by injectModalBehavior. -->
 <script setup lang="ts">
 import { ConfirmModal } from '@crafton/ui'
 import { useTemplateRef } from 'vue'
@@ -31,11 +31,6 @@ defineProps({
 		default: 'Proceed',
 	},
 	danger: {
-		type: Boolean,
-		default: true,
-	},
-	/** @deprecated No longer used — ads are handled by provideModalBehavior */
-	showAdOnClose: {
 		type: Boolean,
 		default: true,
 	},

@@ -1,36 +1,12 @@
 import type { ContentApi } from '@crafton/api-client'
-import {
-	ArchiveIcon,
-	BrainCogIcon,
-	CircleDollarSignIcon,
-	ClientIcon,
-	EyeIcon,
-	getCategoryIcon,
-	getLoaderIcon,
-	GitForkIcon,
-	MegaphoneIcon,
-	MonitorCogIcon,
-	RadioTowerIcon,
-	ServerIcon,
-	SparklesIcon,
-} from '@crafton/assets'
+import { ClientIcon, getCategoryIcon, getLoaderIcon, ServerIcon } from '@crafton/assets'
 import { sortedCategories } from '@crafton/utils'
 import { type Component, computed, readonly, type Ref, ref } from 'vue'
 import { type LocationQueryRaw, type LocationQueryValue, useRoute } from 'vue-router'
 
 import { defineMessage, useVIntl } from '../composables/i18n'
 import { getProjectTypeIcon } from './auto-icons'
-import {
-	disclosureAiUsageMessages,
-	disclosureTelemetryConsentMessages,
-	getProjectTypeCategoryMessage,
-} from './common-messages'
-import {
-	AI_USAGE_TYPES,
-	isDisclosureCompatibleWithProjectTypes,
-	PROJECT_DISCLOSURE_TYPES,
-	TELEMETRY_CONSENT_TYPES,
-} from './disclosures'
+import { getProjectTypeCategoryMessage } from './common-messages'
 import {
 	DEFAULT_MOD_LOADERS,
 	DEFAULT_PLUGIN_LOADERS,
@@ -166,55 +142,6 @@ export function parseDependencyProjectFilterOption(option: string): {
 	return { projectId, dependencyTypes }
 }
 
-export type EnvironmentSearchOverride =
-	| { mode: 'include'; values: string[] }
-	| { mode: 'exclude'; values: string[] }
-
-export const SERVER_CONTENT_ENVIRONMENTS = ['server_and_player', 'server', 'player'] as const
-
-export type ServerContentEnvironment = (typeof SERVER_CONTENT_ENVIRONMENTS)[number]
-
-const SERVER_CONTENT_ENVIRONMENT_VALUES: Record<ServerContentEnvironment, string[]> = {
-	server_and_player: [
-		'client_and_server',
-		'client_only_server_optional',
-		'server_only_client_optional',
-		'client_or_server',
-		'client_or_server_prefers_both',
-	],
-	server: ['server_only', 'dedicated_server_only'],
-	player: ['client_only'],
-}
-
-const SERVER_CONTENT_ENVIRONMENT_PROJECT_TYPES: Record<ServerContentEnvironment, string[]> = {
-	server_and_player: ['mod'],
-	server: ['mod', 'plugin', 'datapack'],
-	player: ['mod', 'resourcepack', 'shader'],
-}
-
-export function parseServerContentEnvironment(value: unknown): ServerContentEnvironment | null {
-	return SERVER_CONTENT_ENVIRONMENTS.find((environment) => environment === value) ?? null
-}
-
-/**
- * Whether a project type is shown in the server panel's browse flow for the selected environment.
- * Every type is shown when no environment is selected.
- */
-export function isServerContentEnvironmentProjectType(
-	environment: ServerContentEnvironment | null,
-	projectType: string,
-): boolean {
-	return !environment || SERVER_CONTENT_ENVIRONMENT_PROJECT_TYPES[environment].includes(projectType)
-}
-
-export function getHostingModEnvironmentOverride(
-	environment: ServerContentEnvironment | null,
-): EnvironmentSearchOverride {
-	return environment
-		? { mode: 'include', values: SERVER_CONTENT_ENVIRONMENT_VALUES[environment] }
-		: { mode: 'exclude', values: ['singleplayer_only'] }
-}
-
 export const LOADER_FILTER_TYPES = [
 	'mod_loader',
 	'plugin_loader',
@@ -269,167 +196,14 @@ const PROJECT_TYPE_EXCLUSION_FILTERS: Partial<Record<ProjectType, ProjectType[]>
 	datapack: ['mod', 'plugin'],
 }
 
-export type DisclosureTypeFilter = ContentApi.Projects.v3.ProjectDisclosureType
-
-const DISCLOSURE_TYPE_ICONS: Record<DisclosureTypeFilter, Component> = {
-	ai_content: SparklesIcon,
-	ai_functionality: BrainCogIcon,
-	advertisements: MegaphoneIcon,
-	epilepsy_triggers: EyeIcon,
-	system_interactions: MonitorCogIcon,
-	telemetry: RadioTowerIcon,
-	derivative_work: GitForkIcon,
-	paid_features: CircleDollarSignIcon,
-	archived: ArchiveIcon,
-}
-
 function isProjectTypeExclusionOption(optionId: string): optionId is ProjectType {
 	return (ALL_PROJECT_TYPES as string[]).includes(optionId)
-}
-
-type FormatMessage = (
-	descriptor: { id: string; defaultMessage: string },
-	values?: Record<string, unknown>,
-) => string
-
-export function formatDisclosureTypeLabel(
-	formatMessage: FormatMessage,
-	disclosureType: DisclosureTypeFilter,
-): string {
-	switch (disclosureType) {
-		case 'ai_content':
-			return formatMessage(
-				defineMessage({
-					id: 'search.filter_type.advanced.disclosure.ai_content',
-					defaultMessage: 'AI-generated content',
-				}),
-			)
-		case 'ai_functionality':
-			return formatMessage(
-				defineMessage({
-					id: 'search.filter_type.advanced.disclosure.ai_functionality',
-					defaultMessage: 'Generative AI functionality',
-				}),
-			)
-		case 'advertisements':
-			return formatMessage(
-				defineMessage({
-					id: 'search.filter_type.advanced.disclosure.advertisements',
-					defaultMessage: 'Advertisements',
-				}),
-			)
-		case 'epilepsy_triggers':
-			return formatMessage(
-				defineMessage({
-					id: 'search.filter_type.advanced.disclosure.epilepsy_triggers',
-					defaultMessage: 'Photosensitivity triggers',
-				}),
-			)
-		case 'system_interactions':
-			return formatMessage(
-				defineMessage({
-					id: 'search.filter_type.advanced.disclosure.system_interactions',
-					defaultMessage: 'External system interactions',
-				}),
-			)
-		case 'telemetry':
-			return formatMessage(
-				defineMessage({
-					id: 'search.filter_type.advanced.disclosure.telemetry',
-					defaultMessage: 'Telemetry',
-				}),
-			)
-		case 'derivative_work':
-			return formatMessage(
-				defineMessage({
-					id: 'search.filter_type.advanced.disclosure.derivative_work',
-					defaultMessage: 'Derivative content',
-				}),
-			)
-		case 'paid_features':
-			return formatMessage(
-				defineMessage({
-					id: 'search.filter_type.advanced.disclosure.paid_features',
-					defaultMessage: 'Paid features',
-				}),
-			)
-		case 'archived':
-			return formatMessage(
-				defineMessage({
-					id: 'search.filter_type.advanced.disclosure.archived',
-					defaultMessage: 'Archived',
-				}),
-			)
-	}
-}
-
-export function formatAiUsageFilterLabel(
-	formatMessage: FormatMessage,
-	usage: ContentApi.Projects.v3.AiUsage,
-): string {
-	return formatMessage(
-		defineMessage({
-			id: 'search.filter_type.advanced.disclosure.ai_content.usage',
-			defaultMessage: 'AI {usage}',
-		}),
-		{ usage: formatMessage(disclosureAiUsageMessages[usage]) },
-	)
-}
-
-export function formatTelemetryConsentFilterLabel(
-	formatMessage: FormatMessage,
-	consent: ContentApi.Projects.v3.TelemetryConsent,
-): string {
-	return formatMessage(disclosureTelemetryConsentMessages[consent])
-}
-
-function createDisclosureSubOptions(
-	formatMessage: FormatMessage,
-	disclosureType: DisclosureTypeFilter,
-): FilterOption[] | undefined {
-	switch (disclosureType) {
-		case 'ai_content':
-			return AI_USAGE_TYPES.map((usage) => ({
-				id: `${disclosureType}_${usage}`,
-				formatted_name: formatAiUsageFilterLabel(formatMessage, usage),
-				method: 'or' as const,
-				value: `disclosure_types:${disclosureType}_${usage}`,
-			}))
-		case 'telemetry':
-			return TELEMETRY_CONSENT_TYPES.map((consent) => ({
-				id: `${disclosureType}_${consent}`,
-				formatted_name: formatTelemetryConsentFilterLabel(formatMessage, consent),
-				method: 'or' as const,
-				value: `disclosure_types:${disclosureType}_${consent}`,
-			}))
-		default:
-			return undefined
-	}
-}
-
-export function createDisclosureFilterOptions(
-	formatMessage: FormatMessage,
-	projectTypes: readonly ProjectType[],
-): FilterOption[] {
-	return PROJECT_DISCLOSURE_TYPES.filter(
-		(disclosureType) =>
-			disclosureType !== 'derivative_work' &&
-			isDisclosureCompatibleWithProjectTypes(disclosureType, projectTypes),
-	).map((disclosureType) => ({
-		id: disclosureType,
-		formatted_name: formatDisclosureTypeLabel(formatMessage, disclosureType),
-		icon: DISCLOSURE_TYPE_ICONS[disclosureType],
-		method: 'or' as const,
-		value: `disclosure_types:${disclosureType}`,
-		sub_options: createDisclosureSubOptions(formatMessage, disclosureType),
-	}))
 }
 
 export function useSearch(
 	projectTypes: Ref<ProjectType[]>,
 	tags: Ref<Tags>,
 	providedFilters: Ref<FilterValue[]>,
-	environmentOverride: Ref<EnvironmentSearchOverride | undefined> = ref(undefined),
 ) {
 	const query = ref('')
 	const maxResults = ref(20)
@@ -437,7 +211,6 @@ export function useSearch(
 	const sortTypes: readonly SortType[] = readonly([
 		{ display: 'Relevance', name: 'relevance' },
 		{ display: 'Downloads', name: 'downloads' },
-		{ display: 'Followers', name: 'follows' },
 		{ display: 'Date published', name: 'newest' },
 		{ display: 'Date updated', name: 'updated' },
 	])
@@ -788,16 +561,13 @@ export function useSearch(
 				supports: ['exclude'],
 				searchable: false,
 				ordering: -1000,
-				options: [
-					...createDisclosureFilterOptions(formatMessage, projectTypes.value),
-					...excludeableProjectTypes.map((target) => ({
-						id: target,
-						formatted_name: formatMessage(getProjectTypeCategoryMessage(target)),
-						icon: getProjectTypeIcon(target),
-						method: 'and' as const,
-						value: `all_project_types:${mapProjectTypeToSearch(target)}`,
-					})),
-				],
+				options: excludeableProjectTypes.map((target) => ({
+					id: target,
+					formatted_name: formatMessage(getProjectTypeCategoryMessage(target)),
+					icon: getProjectTypeIcon(target),
+					method: 'and' as const,
+					value: `all_project_types:${mapProjectTypeToSearch(target)}`,
+				})),
 			},
 		]
 
@@ -906,34 +676,22 @@ export function useSearch(
 		}
 
 		// Environment facets
-		const override = environmentOverride.value
-		if (override) {
-			if (override.values.length === 1) {
-				const operator = override.mode === 'include' ? '=' : '!='
-				parts.push(`environment ${operator} ${formatSearchFilterValue(override.values[0])}`)
-			} else if (override.values.length > 1) {
-				const operator = override.mode === 'include' ? 'IN' : 'NOT IN'
-				const quoted = override.values.map(formatSearchFilterValue).join(', ')
-				parts.push(`environment ${operator} [${quoted}]`)
-			}
-		} else {
-			const client = filterValues.some(
-				(filter) => filter.type === 'environment' && filter.option === 'client',
-			)
-			const server = filterValues.some(
-				(filter) => filter.type === 'environment' && filter.option === 'server',
-			)
-			for (const envGroup of getEnvironmentFilterGroups(client, server)) {
-				if (envGroup.length === 1) {
-					const [field, val] = envGroup[0].split(':')
-					parts.push(`${field} = ${formatSearchFilterValue(val)}`)
-				} else if (envGroup.length > 1) {
-					const conditions = envGroup.map((f) => {
-						const [field, val] = f.split(':')
-						return `${field} = ${formatSearchFilterValue(val)}`
-					})
-					parts.push(`(${conditions.join(' OR ')})`)
-				}
+		const client = filterValues.some(
+			(filter) => filter.type === 'environment' && filter.option === 'client',
+		)
+		const server = filterValues.some(
+			(filter) => filter.type === 'environment' && filter.option === 'server',
+		)
+		for (const envGroup of getEnvironmentFilterGroups(client, server)) {
+			if (envGroup.length === 1) {
+				const [field, val] = envGroup[0].split(':')
+				parts.push(`${field} = ${formatSearchFilterValue(val)}`)
+			} else if (envGroup.length > 1) {
+				const conditions = envGroup.map((f) => {
+					const [field, val] = f.split(':')
+					return `${field} = ${formatSearchFilterValue(val)}`
+				})
+				parts.push(`(${conditions.join(' OR ')})`)
 			}
 		}
 
@@ -1264,33 +1022,4 @@ function getParamValuesAsArray(x: LocationQueryValue | LocationQueryValue[]): st
 	} else {
 		return x.filter((x) => x !== null)
 	}
-}
-
-export function buildDependentsSearchFilters(
-	projectTypes: readonly ProjectType[],
-	dependencyProjectIds: readonly string[],
-): string {
-	const parts: string[] = []
-	const mappedProjectTypes = projectTypes.map(mapProjectTypeToSearch)
-
-	if (mappedProjectTypes.length === 1) {
-		parts.push(`project_types = ${formatSearchFilterValue(mappedProjectTypes[0])}`)
-	} else if (mappedProjectTypes.length > 1) {
-		const quoted = mappedProjectTypes.map(formatSearchFilterValue).join(', ')
-		parts.push(`project_types IN [${quoted}]`)
-	}
-
-	const normalizedProjectIds = Array.from(
-		new Set(dependencyProjectIds.map((projectId) => projectId.trim()).filter(Boolean)),
-	)
-	if (normalizedProjectIds.length === 1) {
-		parts.push(
-			`compatible_dependency_project_ids = ${formatSearchFilterValue(normalizedProjectIds[0])}`,
-		)
-	} else if (normalizedProjectIds.length > 1) {
-		const quoted = normalizedProjectIds.map(formatSearchFilterValue).join(', ')
-		parts.push(`compatible_dependency_project_ids IN [${quoted}]`)
-	}
-
-	return parts.join(' AND ')
 }

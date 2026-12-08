@@ -4,7 +4,6 @@
 )]
 #![recursion_limit = "256"]
 
-use anyhow::Context;
 use crafton_core::prelude::*;
 use native_dialog::{DialogBuilder, MessageLevel};
 use std::env;
@@ -85,15 +84,6 @@ pub use updater_impl::*;
 
 #[cfg(not(feature = "updater"))]
 pub use updater_impl_noop::*;
-
-// Toggles decorations
-#[tauri::command]
-async fn toggle_decorations(b: bool, window: tauri::Window) -> api::Result<()> {
-    window
-        .set_decorations(b)
-        .context("failed to toggle decorations")?;
-    Ok(())
-}
 
 #[tauri::command]
 fn restart_app(app: tauri::AppHandle) {
@@ -356,7 +346,6 @@ fn main() {
             enqueue_update_for_installation,
             remove_enqueued_update,
             set_restart_after_pending_update,
-            toggle_decorations,
             show_window,
             restart_app,
         ]);

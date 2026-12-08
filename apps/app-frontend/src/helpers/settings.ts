@@ -41,21 +41,12 @@ export type AppSettings = {
 	locale: string
 	default_page: 'Home' | 'Library'
 	collapsed_navigation: boolean
-	hide_nametag_skins_page: boolean
 	advanced_rendering: boolean
 	native_decorations: boolean
 	toggle_sidebar: boolean
-	sync_theme_across_devices: boolean
-	sync_behavior_across_devices: boolean
-	sync_features_across_devices: boolean
 	show_files_tab_in_instances: boolean
 	show_worlds_tab_in_instances: boolean
 	show_screenshots_tab_in_instances: boolean
-	show_skin_selector_in_sidebar: boolean
-
-	telemetry: boolean
-	discord_rpc: boolean
-	personalized_ads: boolean
 
 	extra_launch_args: string[]
 	custom_env_vars: [string, string][]
@@ -67,7 +58,6 @@ export type AppSettings = {
 	always_show_copy_details: boolean
 	hide_installed_modpacks: boolean
 	advanced_filters_collapsed: boolean
-	dismissed_photosensitivity_filter_warning: boolean
 	refocus_on_game_close: boolean
 	compact_instance_cards: boolean
 	show_play_time: boolean

@@ -94,7 +94,7 @@ const messages = defineMessages({
 	unknownPackWarningDescription: {
 		id: 'app.appearance-settings.unknown-pack-warning.description',
 		defaultMessage:
-			'Show a safety warning before installing a modpack file (.mrpack) from an unknown source.',
+			'Show a safety warning before installing a modpack file from an unknown source.',
 	},
 	skipNonEssentialWarningsTitle: {
 		id: 'app.appearance-settings.skip-non-essential-warnings.title',
@@ -108,13 +108,11 @@ const messages = defineMessages({
 })
 
 type BehaviorSettingsState = {
-	syncBehaviorAcrossDevices: boolean
 	minimizeApp: boolean
 	refocusOnGameClose: boolean
 	hideRightSidebar: boolean
 	compactInstanceCards: boolean
 	showPlayTime: boolean
-	hideNametag: boolean
 	warnOnUnknownModpacks: boolean
 	skipNonEssentialWarnings: boolean
 }
@@ -124,7 +122,6 @@ await settingsQuery.suspense()
 
 function getBehaviorSettingsState(settings: AppSettings): BehaviorSettingsState {
 	return {
-		syncBehaviorAcrossDevices: settings.sync_behavior_across_devices,
 		minimizeApp: settings.hide_on_process_start,
 		refocusOnGameClose: settings.refocus_on_game_close,
 		compactInstanceCards: settings.compact_instance_cards,
@@ -132,7 +129,6 @@ function getBehaviorSettingsState(settings: AppSettings): BehaviorSettingsState 
 		warnOnUnknownModpacks: settings.warn_on_unknown_modpacks,
 		skipNonEssentialWarnings: settings.skip_non_essential_warnings,
 		hideRightSidebar: settings.toggle_sidebar,
-		hideNametag: settings.hide_nametag_skins_page,
 	}
 }
 
@@ -143,10 +139,8 @@ const settingsMutation = useMutation({
 		const latestSettings = await get()
 		const nextSettings: AppSettings = {
 			...latestSettings,
-			sync_behavior_across_devices: value.syncBehaviorAcrossDevices,
 			hide_on_process_start: value.minimizeApp,
 			toggle_sidebar: value.hideRightSidebar,
-			hide_nametag_skins_page: value.hideNametag,
 			refocus_on_game_close: value.refocusOnGameClose,
 			compact_instance_cards: value.compactInstanceCards,
 			show_play_time: value.showPlayTime,
@@ -156,14 +150,12 @@ const settingsMutation = useMutation({
 
 		await set(nextSettings)
 		queryClient.setQueryData(appSettingsKeys.all, nextSettings)
-		appSettings.setBehaviorSyncAcrossDevices(value.syncBehaviorAcrossDevices)
 		appSettings.refocusOnGameClose = value.refocusOnGameClose
 		appSettings.compactInstanceCards = value.compactInstanceCards
 		appSettings.showPlayTime = value.showPlayTime
 		appSettings.warnOnUnknownModpacks = value.warnOnUnknownModpacks
 		appSettings.skipNonEssentialWarnings = value.skipNonEssentialWarnings
 		appSettings.toggleSidebar = value.hideRightSidebar
-		appSettings.hideNametagSkinsPage = value.hideNametag
 	},
 	onMutate: () => queryClient.cancelQueries({ queryKey: appSettingsKeys.all }),
 	onError: handleError,

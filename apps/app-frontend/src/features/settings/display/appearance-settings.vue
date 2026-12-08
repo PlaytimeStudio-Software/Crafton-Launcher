@@ -21,7 +21,6 @@ const os = platform()
 
 type AppearanceSettingsState = {
 	theme: ColorTheme
-	syncAcrossDevices: boolean
 	advancedRendering: boolean
 	nativeDecorations: boolean
 }
@@ -29,7 +28,6 @@ type AppearanceSettingsState = {
 function getAppearanceSettingsState(): AppearanceSettingsState {
 	return {
 		theme: theme.preferred,
-		syncAcrossDevices: theme.syncAcrossDevices,
 		advancedRendering: theme.advancedRendering,
 		nativeDecorations: appSettings.nativeDecorations,
 	}
@@ -42,7 +40,6 @@ const { saved, current, changes, saving, hasChanges, reset, save } = useSavable(
 		const nextSettings: AppSettings = {
 			...(await get()),
 			theme: value.theme,
-			sync_theme_across_devices: value.syncAcrossDevices,
 			advanced_rendering: value.advancedRendering,
 			native_decorations: value.nativeDecorations,
 		}
@@ -52,7 +49,6 @@ const { saved, current, changes, saving, hasChanges, reset, save } = useSavable(
 			theme.preferredDark = value.theme
 		}
 		theme.preferred = value.theme
-		theme.syncAcrossDevices = value.syncAcrossDevices
 		theme.advancedRendering = value.advancedRendering
 		appSettings.nativeDecorations = value.nativeDecorations
 	},
@@ -70,10 +66,6 @@ const preferredDarkTheme = computed(() =>
 
 function setTheme(value: string): void {
 	if (isColorTheme(value)) current.value.theme = value
-}
-
-function setSyncAcrossDevices(enabled: boolean): void {
-	current.value.syncAcrossDevices = enabled
 }
 
 function setAdvancedRendering(enabled: boolean): void {
@@ -117,18 +109,12 @@ onBeforeUnmount(() => {
 })
 
 provideAppearanceSettings({
-	deferPersistence: true,
 	theme: {
 		current: computed(() => current.value.theme),
 		options: themeOptions,
 		system: computed(() => (theme.native === 'light' ? 'skyline' : preferredDarkTheme.value)),
 		preferredDark: preferredDarkTheme,
 		set: setTheme,
-		syncAcrossDevices: {
-			value: computed(() => current.value.syncAcrossDevices),
-			set: setSyncAcrossDevices,
-		},
-		syncDisabled: computed(() => true),
 	},
 	advancedRendering: {
 		value: computed(() => current.value.advancedRendering),
@@ -141,7 +127,6 @@ provideAppearanceSettings({
 					set: setNativeDecorations,
 				}
 			: undefined,
-	updatePreferences: async () => undefined,
 })
 </script>
 

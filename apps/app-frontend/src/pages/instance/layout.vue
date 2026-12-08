@@ -27,8 +27,8 @@
 				:stopping="stopping"
 				:hidden-from-library="hiddenFromLibrary"
 				@repair="() => repairInstance()"
-				@stop="() => stopInstance('InstancePage')"
-				@play="() => startInstance('InstancePage')"
+				@stop="stopInstance"
+				@play="startInstance"
 				@settings="() => settingsModal?.show()"
 				@open-folder="() => instance && showInstanceInFolder(instance.id)"
 				@export="() => !instance?.quarantined && exportModal?.show()"
@@ -94,7 +94,6 @@ import { useInstanceConsole } from '@/composables/useInstanceConsole'
 import { injectInstanceLaunchState } from '@/features/instances/launch-state'
 import InstanceSettingsModal from '@/features/instances/settings-modal/index.vue'
 import { useHiddenInstances } from '@/features/library/hidden-instances/use-hidden-instances'
-import { trackEvent } from '@/helpers/analytics'
 import { toError } from '@/helpers/errors'
 import { install_existing_instance, install_pack_to_existing_instance } from '@/helpers/install'
 import {
@@ -421,7 +420,7 @@ const tabs = computed(() => {
 
 const options = ref<InstanceType<typeof ContextMenu> | null>(null)
 
-const startInstance = async (context: string) => {
+const startInstance = async () => {
 	if (!instance.value || instance.value.quarantined) return
 	if (loading.value || playing.value || instanceLaunch.isStarting(instance.value.id)) return
 	const currentInstance = instance.value
@@ -435,28 +434,15 @@ const startInstance = async (context: string) => {
 		handleSevereError(err, { instanceId: currentInstance.id })
 	}
 	loading.value = false
-
-	if (!instance.value) return
-	trackEvent('InstanceStart', {
-		loader: instance.value.loader,
-		game_version: instance.value.game_version,
-		source: context,
-	})
 }
 
-const stopInstance = async (context: string) => {
+const stopInstance = async () => {
 	const currentInstance = instance.value
 	if (!currentInstance) return
 	stopping.value = true
 	await kill(currentInstance.id).catch((error) => handleError(toError(error)))
 	stopping.value = false
 	queryClient.setQueryData(instanceKeys.processes(currentInstance.id), [])
-
-	trackEvent('InstanceStop', {
-		loader: currentInstance.loader,
-		game_version: currentInstance.game_version,
-		source: context,
-	})
 }
 
 function openSettings(tab?: number) {
@@ -522,10 +508,6 @@ async function deleteSelectedInstance() {
 	selectedInstanceToDelete.value = null
 	if (!selectedInstance) return
 
-	trackEvent('InstanceRemove', {
-		loader: selectedInstance.loader,
-		game_version: selectedInstance.game_version,
-	})
 	await router.push({ path: '/library' })
 	await remove(selectedInstance.id).catch((error) => handleError(toError(error)))
 }
@@ -540,7 +522,7 @@ const handleRightClick = (event: MouseEvent) => {
 			icon: StopCircleIcon,
 			shown: playing.value,
 			tone: 'red',
-			action: () => void stopInstance('InstancePageContextMenu'),
+			action: () => void stopInstance(),
 		},
 		{
 			id: 'play',
@@ -548,7 +530,7 @@ const handleRightClick = (event: MouseEvent) => {
 			icon: PlayIcon,
 			shown: !playing.value && canAddContent,
 			tone: 'brand',
-			action: () => void startInstance('InstancePageContextMenu'),
+			action: () => void startInstance(),
 		},
 		{
 			id: 'add_content',

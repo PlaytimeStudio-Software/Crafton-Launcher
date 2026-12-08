@@ -16,13 +16,9 @@ import SearchFilterControl from '#ui/components/search/SearchFilterControl.vue'
 import { defineMessages, useVIntl } from '#ui/composables/i18n'
 import { useStickyObserver } from '#ui/composables/sticky-observer'
 import { commonMessages, formatProjectTypeSentence } from '#ui/utils/common-messages'
-import type { FilterValue, SortType } from '#ui/utils/search'
+import type { SortType } from '#ui/utils/search'
 
 import SelectedProjectsFloatingBar from './components/SelectedProjectsFloatingBar.vue'
-import {
-	SERVER_ENVIRONMENT_FILTER_ID,
-	useServerEnvironmentFilter,
-} from './composables/use-server-environment-filter'
 import BrowseInstallHeader from './header.vue'
 import { injectBrowseManager } from './providers/browse-manager'
 import type { CardAction } from './types'
@@ -36,26 +32,7 @@ const { isStuck: isInstallHeaderStuck } = useStickyObserver(
 	'BrowseInstallHeader',
 )
 
-const { filterType: serverEnvironmentFilterType, selection: serverEnvironmentSelection } =
-	useServerEnvironmentFilter(ctx)
-
-const activeFilterTypes = computed(() => [
-	...(ctx.showServerEnvironment?.value ? [serverEnvironmentFilterType.value] : []),
-	...ctx.filters.value.filter(
-		(f) => f.display !== 'none' && !(ctx.hiddenFilterTypes?.value ?? []).includes(f.id),
-	),
-])
-
-const activeFilterSelection = computed<FilterValue[]>({
-	get: () => [...serverEnvironmentSelection.value, ...ctx.currentFilters.value],
-	set: (filters) => {
-		const environmentFilters = filters.filter((f) => f.type === SERVER_ENVIRONMENT_FILTER_ID)
-		if (environmentFilters.length !== serverEnvironmentSelection.value.length) {
-			serverEnvironmentSelection.value = environmentFilters
-		}
-		ctx.currentFilters.value = filters.filter((f) => f.type !== SERVER_ENVIRONMENT_FILTER_ID)
-	},
-})
+const activeFilterTypes = computed(() => ctx.filters.value.filter((f) => f.display !== 'none'))
 
 const sortOptions = computed<ComboboxOption<SortType>[]>(() =>
 	ctx.effectiveSortTypes.value.map((st) => ({
@@ -65,7 +42,7 @@ const sortOptions = computed<ComboboxOption<SortType>[]>(() =>
 )
 
 const maxResultsOptions = computed<ComboboxOption<number>[]>(() =>
-	(ctx.maxResultsOptions?.value ?? [5, 10, 15, 20, 50, 100]).map((n) => ({
+	[5, 10, 15, 20, 50, 100].map((n) => ({
 		value: n,
 		label: String(n),
 	})),
@@ -79,10 +56,6 @@ const messages = defineMessages({
 	viewPrefix: {
 		id: 'browse.view-prefix',
 		defaultMessage: 'View:',
-	},
-	filterResults: {
-		id: 'browse.filter-results',
-		defaultMessage: 'Filter results...',
 	},
 	offline: {
 		id: 'browse.offline',
@@ -155,7 +128,7 @@ function getProjectCardTags(
 </script>
 
 <template>
-	<template v-if="ctx.installContext?.value && ctx.variant !== 'web'">
+	<template v-if="ctx.installContext?.value">
 		<div
 			ref="stickyInstallHeaderRef"
 			class="sticky top-0 z-20 -mx-6 -mt-6 mb-4 rounded-tl-[--radius-xl] border-0 border-b border-solid bg-surface-1 px-6 py-4 border-surface-5"
@@ -164,12 +137,12 @@ function getProjectCardTags(
 			<BrowseInstallHeader />
 		</div>
 	</template>
-	<SelectedProjectsFloatingBar v-if="ctx.installContext?.value && ctx.variant !== 'web'" />
+	<SelectedProjectsFloatingBar v-if="ctx.installContext?.value" />
 
 	<NavTabs
 		v-if="ctx.showProjectTypeTabs.value"
 		:links="ctx.selectableProjectTypes.value"
-		:replace="ctx.variant === 'app'"
+		replace
 		animate-collapse
 	/>
 
@@ -209,11 +182,7 @@ function getProjectCardTags(
 			:model-value="ctx.effectiveCurrentSortType.value"
 			:options="sortOptions"
 			trigger-type="base"
-			:class="
-				ctx.variant === 'web'
-					? '!w-[16rem] min-w-max max-w-full flex-grow md:flex-grow-0'
-					: '!w-[16rem] min-w-max max-w-full'
-			"
+			class="!w-[16rem] min-w-max max-w-full"
 			@update:model-value="(val: SortType) => (ctx.effectiveCurrentSortType.value = val)"
 		>
 			<template #prefix>
@@ -227,11 +196,7 @@ function getProjectCardTags(
 			:model-value="ctx.maxResults.value"
 			:options="maxResultsOptions"
 			trigger-type="base"
-			:class="
-				ctx.variant === 'web'
-					? '!w-[9rem] min-w-max max-w-full flex-grow md:flex-grow-0'
-					: '!w-[9rem] min-w-max max-w-full'
-			"
+			class="!w-[9rem] min-w-max max-w-full"
 			:placeholder="formatMessage(commonMessages.viewLabel)"
 			@update:model-value="(val: number) => (ctx.maxResults.value = val)"
 		>
@@ -240,30 +205,16 @@ function getProjectCardTags(
 			</template>
 		</Combobox>
 
-		<div v-if="ctx.filtersMenuOpen && !ctx.filtersMenuOpen.value" class="lg:hidden">
-			<Button @click="ctx.filtersMenuOpen.value = true">
-				{{ formatMessage(messages.filterResults) }}
-			</Button>
-		</div>
-
-		<IconButton
-			v-if="ctx.cycleDisplayMode"
-			label="Change display mode"
-			@click="ctx.cycleDisplayMode!()"
-		>
-			<slot name="display-mode-icon" />
-		</IconButton>
-
 		<Pagination
 			:page="ctx.currentPage.value"
 			:count="ctx.pageCount.value"
-			:class="ctx.variant === 'web' ? 'mx-auto sm:ml-auto sm:mr-0' : 'ml-auto'"
+			class="ml-auto"
 			@switch-page="ctx.setPage"
 		/>
 	</div>
 
 	<SearchFilterControl
-		v-model:selected-filters="activeFilterSelection"
+		v-model:selected-filters="ctx.currentFilters.value"
 		:filters="activeFilterTypes"
 		:project-type="ctx.projectType.value"
 		:provided-filters="ctx.providedFilters?.value ?? []"
@@ -273,7 +224,7 @@ function getProjectCardTags(
 
 	<div class="search mt-1 [overflow-anchor:none]">
 		<section v-if="ctx.loading.value" class="offline">
-			<component :is="ctx.loadingComponent ?? LoadingIndicator" />
+			<LoadingIndicator />
 		</section>
 		<section v-else-if="ctx.offline?.value && ctx.totalHits.value === 0" class="offline">
 			{{ formatMessage(messages.offline) }}
@@ -289,9 +240,7 @@ function getProjectCardTags(
 				:link="ctx.getProjectLink(result)"
 				:title="result.name"
 				:icon-url="result.icon_url ?? undefined"
-				:author="{
-					name: result.organization == null ? result.author : result.organization,
-				}"
+				:author="{ name: result.author }"
 				:date-updated="result.date_modified"
 				:date-published="result.date_created"
 				:displayed-date="
@@ -303,7 +252,6 @@ function getProjectCardTags(
 				:all-tags="getProjectCardTags(result, false)"
 				:deprioritized-tags="ctx.deprioritizedTags.value"
 				:exclude-loaders="ctx.excludeLoaders.value"
-				:followers="result.follows"
 				:banner="result.featured_gallery ?? undefined"
 				:color="result.color ?? undefined"
 				:environment="
@@ -312,9 +260,6 @@ function getProjectCardTags(
 						: undefined
 				"
 				:layout="ctx.effectiveLayout.value"
-				@contextmenu.prevent.stop="(event: MouseEvent) => ctx.onContextMenu?.(event, result)"
-				@mouseenter="ctx.onProjectHover?.(result)"
-				@mouseleave="ctx.onProjectHoverEnd?.()"
 			>
 				<template v-if="ctx.getCardActions?.(result, ctx.projectType.value)?.length" #actions>
 					<div class="flex gap-2">
@@ -352,11 +297,11 @@ function getProjectCardTags(
 			</ProjectCard>
 		</ProjectCardList>
 
-		<div :class="ctx.variant === 'web' ? 'pagination-after mt-3' : 'flex justify-end mt-3'">
+		<div class="flex justify-end mt-3">
 			<Pagination
 				:page="ctx.currentPage.value"
 				:count="ctx.pageCount.value"
-				:class="ctx.variant === 'web' ? 'justify-end' : 'pagination-after'"
+				class="pagination-after"
 				@switch-page="ctx.setPage"
 			/>
 		</div>

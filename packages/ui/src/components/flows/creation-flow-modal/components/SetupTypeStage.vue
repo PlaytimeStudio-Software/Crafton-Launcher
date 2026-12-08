@@ -156,7 +156,7 @@ const messages = defineMessages({
 	},
 	uploadModpackDescription: {
 		id: 'creation-flow.modal.setup-type.option.upload-modpack.description',
-		defaultMessage: 'Install a modpack from an .mrpack file on your device.',
+		defaultMessage: 'Install a modpack from a modpack file on your device.',
 	},
 	importInstanceTitle: {
 		id: 'creation-flow.modal.setup-type.option.import-instance.title',

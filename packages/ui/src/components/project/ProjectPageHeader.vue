@@ -26,12 +26,6 @@
 					:label="formatMessage(messages.downloadsStat, { count: project.downloads })"
 					:tooltip="formatNumber(project.downloads)"
 				/>
-				<PageHeaderMetadataNumberItem
-					:icon="HeartIcon"
-					:value="project.followers"
-					:label="formatMessage(messages.followersStat, { count: project.followers })"
-					:tooltip="formatNumber(project.followers)"
-				/>
 				<PageHeaderMetadataTagsItem v-if="project.categories.length > 0" class="hidden md:flex">
 					<TagItem
 						v-for="category in project.categories"
@@ -54,7 +48,7 @@
 
 <script setup lang="ts">
 import type { ContentApi } from '@crafton/api-client'
-import { DownloadIcon, HeartIcon } from '@crafton/assets'
+import { DownloadIcon } from '@crafton/assets'
 
 import { defineMessages, useFormatNumber, useVIntl } from '../../composables'
 import Avatar from '../base/Avatar.vue'
@@ -69,7 +63,7 @@ import ProjectStatusBadge from './ProjectStatusBadge.vue'
 
 type HeaderProject = Pick<
 	ContentApi.Projects.v2.Project,
-	'id' | 'title' | 'description' | 'status' | 'downloads' | 'followers' | 'categories'
+	'id' | 'title' | 'description' | 'status' | 'downloads' | 'categories'
 > & {
 	icon_url?: string | null
 	raw_icon_url?: string | null
@@ -101,10 +95,6 @@ const messages = defineMessages({
 	downloadsStat: {
 		id: 'project.stats.downloads-label',
 		defaultMessage: '{count, plural, one {download} other {downloads}}',
-	},
-	followersStat: {
-		id: 'project.stats.followers-label',
-		defaultMessage: '{count, plural, one {follower} other {followers}}',
 	},
 })
 

@@ -98,7 +98,7 @@ const exportPack = async () => {
 		defaultPath: `${nameInput.value} ${versionInput.value}.mrpack`,
 		filters: [
 			{
-				name: 'Modpack (.mrpack)',
+				name: 'Modpack file',
 				extensions: ['mrpack'],
 			},
 		],

@@ -181,14 +181,12 @@ pub enum ErrorKind {
     #[error("Windows error: {0}")]
     WindowsError(#[from] windows_core::Error),
 
+    #[cfg(target_os = "linux")]
     #[error("zbus error: {0}")]
     ZbusError(#[from] zbus::Error),
 
     #[error("deserialization error: {0}")]
     DeserializationError(#[from] serde::de::value::Error),
-
-    #[error("Discord IPC error: {0}")]
-    DiscordRichPresenceError(#[from] discord_rich_presence::error::Error),
 
     #[error("no loader version selected for {}", .loader.as_str())]
     NoLoaderVersion { loader: ModLoader },

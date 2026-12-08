@@ -1,4 +1,4 @@
-<!-- @deprecated Use ShareModal from @crafton/ui directly. Ads/noblur now handled by injectModalBehavior. -->
+<!-- @deprecated Use ShareModal from @crafton/ui directly. Noblur is handled by injectModalBehavior. -->
 <script setup lang="ts">
 import { ShareModal } from '@crafton/ui'
 import { ref } from 'vue'

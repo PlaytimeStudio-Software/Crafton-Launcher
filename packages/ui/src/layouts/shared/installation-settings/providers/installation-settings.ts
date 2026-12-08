@@ -47,15 +47,12 @@ export interface InstallationSettingsContext {
 	onModpackVersionConfirm: (version: ContentApi.Versions.v2.Version) => Promise<void>
 
 	updaterModalProps: ComputedRef<{
-		isApp: boolean
 		currentVersionId: string
 		projectIconUrl?: string
 		projectName: string
 		currentGameVersion: string
 		currentLoader: string
 	}>
-
-	isApp: boolean
 
 	/** When false, hides change-version and reinstall buttons in linked state (default: true) */
 	showModpackVersionActions?: boolean | ComputedRef<boolean>

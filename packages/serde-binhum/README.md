@@ -150,5 +150,3 @@ struct Value {
     data: Data,
 }
 ```
-
-Use `#[serde_binhum::serde_binhum(schema)]` to forward `utoipa::PartialSchema` and `utoipa::ToSchema` to the human-readable proxy.

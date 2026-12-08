@@ -8,7 +8,6 @@ pub fn init<R: tauri::Runtime>() -> tauri::plugin::TauriPlugin<R> {
             process_get_all,
             process_get_by_instance_id,
             process_kill,
-            process_wait_for,
         ])
         .build()
 }
@@ -28,9 +27,4 @@ pub async fn process_get_by_instance_id(
 #[tauri::command]
 pub async fn process_kill(uuid: Uuid) -> Result<()> {
     Ok(process::kill(uuid).await?)
-}
-
-#[tauri::command]
-pub async fn process_wait_for(uuid: Uuid) -> Result<()> {
-    Ok(process::wait_for(uuid).await?)
 }

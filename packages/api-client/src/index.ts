@@ -14,8 +14,6 @@ export { type VerboseLoggingConfig, VerboseLoggingFeature } from './features/ver
 export type { InferredClientModules } from './modules'
 export * from './modules/types'
 export { GenericContentClient } from './platform/generic'
-export type { NuxtClientConfig } from './platform/nuxt'
-export { NuxtCircuitBreakerStorage, NuxtContentClient } from './platform/nuxt'
 export type { TauriClientConfig } from './platform/tauri'
 export { TauriContentClient } from './platform/tauri'
 export { XHRUploadClient } from './platform/xhr-upload-client'

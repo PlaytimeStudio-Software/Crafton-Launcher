@@ -29,13 +29,9 @@
 		"url": "https://github.com/PlaytimeStudio-Software/Crafton-Launcher/issues"
 	},
 	"homepage": "https://github.com/PlaytimeStudio-Software/Crafton-Launcher/tree/main/packages/api-client#readme",
-	"publishConfig": {
-		"access": "public"
-	},
 	"scripts": {
 		"clean": "node --eval \"require('node:fs').rmSync('dist', { recursive: true, force: true })\"",
 		"build": "pnpm run clean && node esbuild.config.mjs",
-		"prepare": "pnpm run build",
 		"lint": "eslint . && prettier --check .",
 		"fix": "eslint . --fix && prettier --write ."
 	},

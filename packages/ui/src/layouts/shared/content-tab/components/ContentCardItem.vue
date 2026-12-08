@@ -33,13 +33,10 @@ import type {
 	ContentCardEmbeddedIcon,
 	ContentCardProject,
 	ContentCardVersion,
-	ContentEnabledForState,
 	ContentOwner,
-	ContentSide,
 	ContentSource,
 } from '../types'
 import ContentCardItemIcon from './ContentCardItemIcon.vue'
-import ContentEnabledFor from './ContentEnabledFor.vue'
 
 const { formatMessage } = useVIntl()
 
@@ -108,8 +105,6 @@ interface Props {
 	hideActions?: boolean
 	inline?: boolean
 	tableLayout?: 'wide' | 'compact' | 'stacked' | 'narrow'
-	enabledForColumn?: boolean
-	enabledFor?: ContentEnabledForState
 	embeddedIcon?: ContentCardEmbeddedIcon
 }
 
@@ -145,8 +140,6 @@ const props = withDefaults(defineProps<Props>(), {
 	hideActions: false,
 	inline: false,
 	tableLayout: undefined,
-	enabledForColumn: false,
-	enabledFor: undefined,
 	embeddedIcon: undefined,
 })
 
@@ -168,7 +161,6 @@ const projectTypeLabel = computed(() =>
 
 const emit = defineEmits<{
 	'update:enabled': [value: boolean]
-	'update:enabled-for': [side: ContentSide, value: boolean]
 	select: [value: boolean, event?: MouseEvent]
 	delete: [event: MouseEvent]
 	update: []
@@ -398,18 +390,6 @@ const installTooltip = computed(() => {
 					</div>
 				</div>
 			</div>
-		</div>
-
-		<div v-if="enabledForColumn || enabledFor" class="min-w-0">
-			<ContentEnabledFor
-				v-if="enabledFor"
-				:reserve-status-space="enabledForColumn"
-				:model-value="enabledFor"
-				:loading="installing"
-				:disabled="isDisabled"
-				:disabled-tooltip="isDisabled ? disabledTooltip : undefined"
-				@update:model-value="(side, value) => emit('update:enabled-for', side, value)"
-			/>
 		</div>
 
 		<div

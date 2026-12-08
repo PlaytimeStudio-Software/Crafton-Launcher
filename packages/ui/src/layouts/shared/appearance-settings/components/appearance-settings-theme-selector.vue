@@ -1,6 +1,5 @@
 <script setup lang="ts" generic="T extends string">
 import { MoonIcon, RadioButtonCheckedIcon, RadioButtonIcon, SunIcon } from '@crafton/assets'
-
 import deepslateBlock from '@crafton/assets/illustrations/themes/deepslate.webp'
 import diamondBlock from '@crafton/assets/illustrations/themes/diamond.webp'
 import enderBlock from '@crafton/assets/illustrations/themes/ender.webp'

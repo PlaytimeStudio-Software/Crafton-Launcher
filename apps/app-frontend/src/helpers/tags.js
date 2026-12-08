@@ -19,8 +19,3 @@ export async function get_loaders() {
 export async function get_game_versions() {
 	return await invoke('plugin:tags|tags_get_game_versions')
 }
-
-// Gets cached donation_platforms tags
-export async function get_donation_platforms() {
-	return await invoke('plugin:tags|tags_get_donation_platforms')
-}

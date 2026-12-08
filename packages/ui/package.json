@@ -20,10 +20,6 @@
 			"types": "./index.ts",
 			"default": "./index.ts"
 		},
-		"./pages": {
-			"types": "./src/pages/index.ts",
-			"default": "./src/pages/index.ts"
-		},
 		"./src/*": "./src/*"
 	},
 	"scripts": {
@@ -46,39 +42,27 @@
 		"vue-tsc": "^2.1.6"
 	},
 	"dependencies": {
-		"@codemirror/commands": "^6.3.2",
-		"@codemirror/lang-markdown": "^6.2.3",
-		"@codemirror/state": "^6.3.2",
-		"@codemirror/view": "^6.22.1",
 		"@crafton/api-client": "workspace:*",
 		"@crafton/assets": "workspace:*",
 		"@crafton/utils": "workspace:*",
 		"@tanstack/vue-query": "5.101.4",
-		"@tresjs/cientos": "^4.3.0",
-		"@tresjs/core": "^4.3.4",
-		"@types/three": "^0.172.0",
 		"@vueuse/core": "^11.1.0",
 		"@xterm/addon-fit": "^0.11.0",
 		"@xterm/addon-search": "^0.16.0",
 		"@xterm/xterm": "^6.0.0",
 		"ace-builds": "^1.43.5",
-		"apexcharts": "^4.0.0",
 		"colord": "^2.9.3",
 		"dayjs": "^1.11.10",
 		"es-toolkit": "^1.44.0",
-		"flatpickr": "^4.6.13",
 		"fabric": "^7.4.0",
 		"@floating-ui/vue": "^2.0.1",
 		"fuse.js": "^6.6.2",
 		"intl-messageformat": "^10.7.7",
 		"lru-cache": "^11.2.4",
 		"motion-v": "^2.2.1",
-		"obscenity": "^0.4.6",
 		"overlayscrollbars": "^2.15.1",
 		"qrcode.vue": "^3.4.1",
-		"three": "^0.172.0",
 		"vue-i18n": "^10.0.0",
-		"vue3-ace-editor": "^2.2.4",
-		"vue3-apexcharts": "^1.5.2"
+		"vue3-ace-editor": "^2.2.4"
 	}
 }

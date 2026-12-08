@@ -15,7 +15,6 @@
 			/>
 			<ProjectSidebarTags :project="data" class="project-sidebar-section" />
 			<ProjectSidebarCreators
-				:organization="organization"
 				:members="members"
 				:user-link-target="null"
 				class="project-sidebar-section"
@@ -169,13 +168,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { SwapIcon } from '@/assets/icons/index.js'
 import InstanceIndicator from '@/components/ui/InstanceIndicator.vue'
 import { useAppSettings } from '@/composables/use-app-settings.ts'
-import {
-	get_organization,
-	get_project,
-	get_project_v3,
-	get_team,
-	get_version_many,
-} from '@/helpers/cache.js'
+import { get_project, get_project_v3, get_team, get_version_many } from '@/helpers/cache.js'
 import {
 	get as getInstance,
 	get_projects as getInstanceProjects,
@@ -286,7 +279,6 @@ provideBreadcrumbParent(projectBreadcrumb)
 const versions = shallowRef([])
 const members = shallowRef([])
 const categories = shallowRef([])
-const organization = shallowRef(null)
 const instance = ref(null)
 const instanceProjects = ref(null)
 
@@ -468,12 +460,6 @@ async function fetchProjectData() {
 		: undefined
 	installed.value = !!installedFile
 	installedVersion.value = installedFile?.metadata.version_id ?? null
-
-	if (project.organization) {
-		organization.value = await get_organization(project.organization).catch(handleError)
-	} else {
-		organization.value = null
-	}
 }
 
 await fetchProjectData()
