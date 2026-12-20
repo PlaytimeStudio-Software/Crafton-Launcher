@@ -1,3 +1,6 @@
 {
-	"mainBinaryName": "CraftonLauncher"
+	"mainBinaryName": "CraftonLauncher",
+	"bundle": {
+		"targets": ["deb", "rpm"]
+	}
 }
