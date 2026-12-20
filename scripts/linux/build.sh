@@ -5,7 +5,7 @@ REPO="$(cd "$(dirname "$0")/../.." && pwd)"
 WORK="${CRAFTON_LINUX_WORK:-/root/crafton-linux}"
 KEY="${CRAFTON_SIGNING_KEY:-$(dirname "$(dirname "$REPO")")/.tauri/crafton-launcher.key}"
 IMAGE=crafton-linux-build
-OUT="$REPO/target/release/bundle/appimage"
+OUT="$REPO/target/release/bundle"
 
 command -v podman >/dev/null || dnf install -y podman
 command -v rsync >/dev/null || dnf install -y rsync
@@ -30,15 +30,18 @@ podman run --rm \
         set -e
         export TAURI_SIGNING_PRIVATE_KEY="$(cat /run/signing.key)"
         export TAURI_SIGNING_PRIVATE_KEY_PASSWORD=""
-        rm -rf /src/target/release/bundle/appimage
+        rm -rf /src/target/release/bundle/deb /src/target/release/bundle/rpm
         pnpm install --frozen-lockfile
         cd apps/app
-        pnpm tauri build --config tauri.release.conf.json --features updater --bundles appimage
-        mkdir -p /src/out
-        cp /src/target/release/bundle/appimage/*.AppImage /src/target/release/bundle/appimage/*.AppImage.sig /src/out/
+        pnpm tauri build --config tauri.release.conf.json --features updater --bundles deb,rpm
+        mkdir -p /src/out/deb /src/out/rpm
+        cp /src/target/release/bundle/deb/*.deb /src/target/release/bundle/deb/*.deb.sig /src/out/deb/
+        cp /src/target/release/bundle/rpm/*.rpm /src/target/release/bundle/rpm/*.rpm.sig /src/out/rpm/
     '
 
-mkdir -p "$OUT"
-cp "$WORK/src/out/"* "$OUT/"
+for format in deb rpm; do
+    mkdir -p "$OUT/$format"
+    cp "$WORK/src/out/$format/"* "$OUT/$format/"
+done
 rm -rf "$WORK/src/out"
-ls -l "$OUT"
+ls -l "$OUT/deb" "$OUT/rpm"

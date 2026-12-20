@@ -13,7 +13,7 @@ RELEASES_REPOS = ["PlaytimeStudio-Software/Crafton-Launcher"]
 ROOT = Path(__file__).resolve().parent.parent
 APP_DIR = ROOT / "apps" / "app"
 BUNDLE_DIR = ROOT / "target" / "release" / "bundle" / "nsis"
-APPIMAGE_DIR = ROOT / "target" / "release" / "bundle" / "appimage"
+LINUX_BUNDLE_DIR = ROOT / "target" / "release" / "bundle"
 WSL_DISTRO = os.environ.get("CRAFTON_WSL_DISTRO", "FedoraLinux-44")
 
 
@@ -117,12 +117,18 @@ def main() -> None:
 
     assets = [(installer, signature, f"Crafton-Launcher_{v}_x64-setup.exe", "windows-x86_64")]
     if not args.no_linux:
-        appimage = APPIMAGE_DIR / f"Crafton Launcher_{v}_amd64.AppImage"
-        appimage_sig = appimage.with_name(appimage.name + ".sig")
-        for path in (appimage, appimage_sig):
-            if not path.is_file():
-                sys.exit(f"Missing {path}. Build first, or pass --no-linux.")
-        assets.append((appimage, appimage_sig, f"Crafton-Launcher_{v}_amd64.AppImage", "linux-x86_64"))
+        deb = LINUX_BUNDLE_DIR / "deb" / f"Crafton Launcher_{v}_amd64.deb"
+        rpm = LINUX_BUNDLE_DIR / "rpm" / f"Crafton Launcher-{v}-1.x86_64.rpm"
+        linux = [
+            (deb, f"Crafton-Launcher_{v}_amd64.deb", "linux-x86_64-deb"),
+            (rpm, f"Crafton-Launcher-{v}-1.x86_64.rpm", "linux-x86_64-rpm"),
+        ]
+        for package, name, platform in linux:
+            package_sig = package.with_name(package.name + ".sig")
+            for path in (package, package_sig):
+                if not path.is_file():
+                    sys.exit(f"Missing {path}. Build first, or pass --no-linux.")
+            assets.append((package, package_sig, name, platform))
 
     token = github_token()
     for repo in RELEASES_REPOS:
