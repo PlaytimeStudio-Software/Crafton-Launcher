@@ -11,6 +11,8 @@ and launching mod packs
 mod util;
 
 mod api;
+#[cfg(target_os = "linux")]
+pub mod appimage;
 mod error;
 mod event;
 pub mod install;

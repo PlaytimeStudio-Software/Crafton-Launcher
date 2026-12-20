@@ -851,10 +851,11 @@ pub async fn instance_open_synced_options_folder<R: Runtime>(
     app_handle: AppHandle<R>,
 ) -> Result<()> {
     let path = crafton_core::instance::get_synced_options_folder().await?;
-    app_handle
-        .opener()
-        .open_path(path.to_string_lossy(), None::<&str>)
-        .map_err(|error| std::io::Error::other(error.to_string()))?;
+    tauri::async_runtime::spawn_blocking(move || {
+        crate::api::utils::open_path_blocking(&app_handle, &path)
+    })
+    .await
+    .map_err(std::io::Error::other)??;
     Ok(())
 }
 

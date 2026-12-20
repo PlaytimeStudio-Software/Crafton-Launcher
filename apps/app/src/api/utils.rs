@@ -205,14 +205,39 @@ pub async fn highlight_in_folder<R: Runtime>(
 #[tauri::command]
 pub async fn open_path<R: Runtime>(app: tauri::AppHandle<R>, path: PathBuf) {
     tauri::async_runtime::spawn_blocking(move || {
-        if let Err(e) =
-            app.opener().open_path(path.to_string_lossy(), None::<&str>)
-        {
+        if let Err(e) = open_path_blocking(&app, &path) {
             tracing::error!("Failed to open path: {}", e);
         }
     })
     .await
     .ok();
+}
+
+pub fn open_path_blocking<R: Runtime>(
+    app: &tauri::AppHandle<R>,
+    path: &Path,
+) -> std::io::Result<()> {
+    #[cfg(target_os = "linux")]
+    if let Some(overrides) = crafton_core::appimage::host_env_overrides() {
+        let mut command = std::process::Command::new("xdg-open");
+        for (key, value) in overrides {
+            match value {
+                Some(value) => command.env(key, value),
+                None => command.env_remove(key),
+            };
+        }
+        let status = command.arg(path).status()?;
+        if !status.success() {
+            return Err(std::io::Error::other(format!(
+                "xdg-open exited with {status}"
+            )));
+        }
+        return Ok(());
+    }
+
+    app.opener()
+        .open_path(path.to_string_lossy(), None::<&str>)
+        .map_err(std::io::Error::other)
 }
 
 #[tauri::command]

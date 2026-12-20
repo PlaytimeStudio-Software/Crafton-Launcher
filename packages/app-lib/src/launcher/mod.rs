@@ -1196,6 +1196,16 @@ pub async fn launch_minecraft(
     // Java options should be set in instance options (the existence of _JAVA_OPTIONS overwrites them)
     command.env_remove("_JAVA_OPTIONS");
 
+    #[cfg(target_os = "linux")]
+    if let Some(overrides) = crate::appimage::host_env_overrides() {
+        for (key, value) in overrides {
+            match value {
+                Some(value) => command.env(key, value),
+                None => command.env_remove(key),
+            };
+        }
+    }
+
     command.envs(env_args.iter().cloned());
 
     if let Err(error) =
