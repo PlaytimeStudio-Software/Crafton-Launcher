@@ -54,6 +54,7 @@ pub fn init<R: Runtime>() -> tauri::plugin::TauriPlugin<R> {
             featured_pack_download,
             featured_pack_mod_files,
             featured_pack_instance_mods,
+            featured_pack_other_versions,
             featured_pack_remove_mods,
             featured_pack_github_start,
             featured_pack_github_poll,
@@ -113,6 +114,18 @@ pub async fn featured_pack_instance_mods(
     instance_id: &str,
 ) -> Result<Vec<String>> {
     Ok(crafton_core::featured_pack::instance_mod_files(instance_id).await?)
+}
+
+#[tauri::command]
+pub async fn featured_pack_other_versions(
+    instance_id: &str,
+    pack_files: Vec<String>,
+) -> Result<Vec<String>> {
+    Ok(crafton_core::featured_pack::instance_other_versions(
+        instance_id,
+        pack_files,
+    )
+    .await?)
 }
 
 #[tauri::command]

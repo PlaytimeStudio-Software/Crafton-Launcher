@@ -30,8 +30,10 @@ import {
 	featured_pack_instance_mods,
 	featured_pack_latest,
 	featured_pack_mod_files,
+	featured_pack_other_versions,
 	featured_pack_remove_mods,
 	type FeaturedPackDownload,
+	outdatedPackFiles,
 	useFeaturedPackAccessKey,
 	useFeaturedPackRecord,
 	writeFeaturedPackAccessKey,
@@ -270,11 +272,26 @@ async function reinstallPack() {
 	if (!instance) return
 	const download = await featured_pack_download(repo, token.value)
 	const packFiles = await packFilesFor(download)
+	const previousPackFiles = record.value?.packFiles
 	const job = await install_pack_to_existing_instance(instance.id, {
 		type: 'fromFile',
 		path: download.path,
 	})
 	await wait_for_install_job(appEvents, job.job_id)
+	// Installing only adds files. Without this the previous version's mods stay next to the new ones
+	// and the game refuses to start. If it fails, the record is not updated, so Update can be retried.
+	if (packFiles?.length) {
+		const outdated = new Set([
+			...outdatedPackFiles(
+				previousPackFiles ?? [],
+				packFiles,
+				await featured_pack_instance_mods(instance.id),
+			),
+			// Pack mods the player updated separately no longer have the pack's file name.
+			...(await featured_pack_other_versions(instance.id, packFiles)),
+		])
+		if (outdated.size) await featured_pack_remove_mods(instance.id, [...outdated])
+	}
 	await clearAppliedSettings(instance.id, record.value?.applied)
 	writeFeaturedPackRecord({
 		instanceId: instance.id,

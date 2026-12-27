@@ -83,6 +83,14 @@ export async function featured_pack_instance_mods(instanceId: string) {
 	return await invoke<string[]>('plugin:utils|featured_pack_instance_mods', { instanceId })
 }
 
+/** Mods in the instance that are another version of a mod in the pack. */
+export async function featured_pack_other_versions(instanceId: string, packFiles: string[]) {
+	return await invoke<string[]>('plugin:utils|featured_pack_other_versions', {
+		instanceId,
+		packFiles,
+	})
+}
+
 export async function featured_pack_remove_mods(instanceId: string, files: string[]) {
 	return await invoke<void>('plugin:utils|featured_pack_remove_mods', { instanceId, files })
 }
@@ -102,6 +110,24 @@ export function comparePackFiles(packFiles: string[], instanceFiles: string[]): 
 	}
 	const missing = packFiles.filter((file) => !present.has(file) && !present.has(`${file}.disabled`))
 	return { added, missing, disabled }
+}
+
+/**
+ * Mods in the instance that came with the previous version of the pack and are not in the new one,
+ * disabled ones included. Mods the player added are never in the list. File names are compared
+ * without case, because Windows sees `Mod.jar` and `mod.jar` as the same file.
+ */
+export function outdatedPackFiles(
+	previousPackFiles: string[],
+	packFiles: string[],
+	instanceFiles: string[],
+): string[] {
+	const previous = new Set(previousPackFiles.map((file) => file.toLowerCase()))
+	const current = new Set(packFiles.map((file) => file.toLowerCase()))
+	return instanceFiles.filter((file) => {
+		const name = file.toLowerCase().replace(/\.disabled$/, '')
+		return previous.has(name) && !current.has(name)
+	})
 }
 
 function readFeaturedPackRecord(packId: string): FeaturedPackRecord | null {

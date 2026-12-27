@@ -1,4 +1,5 @@
-use std::path::PathBuf;
+use std::io::Read;
+use std::path::{Path, PathBuf};
 
 use reqwest::Method;
 use serde::{Deserialize, Serialize};
@@ -389,6 +390,82 @@ pub async fn instance_mod_files(
     Ok(files)
 }
 
+/// Mod id from a jar's `fabric.mod.json`, or `None` when it has none that can be read.
+fn fabric_mod_id(path: &Path) -> Option<String> {
+    #[derive(Deserialize)]
+    struct FabricMod {
+        id: String,
+    }
+
+    let file = std::fs::File::open(path).ok()?;
+    let mut archive = zip::ZipArchive::new(file).ok()?;
+    let mut json = Vec::new();
+    archive
+        .by_name("fabric.mod.json")
+        .ok()?
+        .read_to_end(&mut json)
+        .ok()?;
+    // Some mods have raw line breaks inside their description, which Fabric
+    // accepts and strict JSON does not.
+    for byte in &mut json {
+        if *byte < b' ' {
+            *byte = b' ';
+        }
+    }
+    serde_json::from_slice::<FabricMod>(&json)
+        .ok()
+        .map(|m| m.id)
+}
+
+fn find_other_versions(
+    root: &Path,
+    pack_files: &[String],
+) -> crate::Result<Vec<String>> {
+    let pack_names: std::collections::HashSet<String> =
+        pack_files.iter().map(|file| file.to_lowercase()).collect();
+    let mut pack_ids = std::collections::HashSet::new();
+    let mut others = Vec::new();
+    for entry in
+        std::fs::read_dir(root.join(TRACKED_DIR)).map_err(input_error)?
+    {
+        let entry = entry.map_err(input_error)?;
+        let file =
+            format!("{TRACKED_DIR}{}", entry.file_name().to_string_lossy());
+        let name = file.to_lowercase();
+        if !name.ends_with(".jar") {
+            continue;
+        }
+        let Some(id) = fabric_mod_id(&entry.path()) else {
+            continue;
+        };
+        if pack_names.contains(&name) {
+            pack_ids.insert(id);
+        } else {
+            others.push((file, id));
+        }
+    }
+    let mut files: Vec<String> = others
+        .into_iter()
+        .filter(|(_, id)| pack_ids.contains(id))
+        .map(|(file, _)| file)
+        .collect();
+    files.sort();
+    Ok(files)
+}
+
+/// Mods in the instance that are another version of a mod the pack brings,
+/// for example one the player updated separately from the pack.
+#[tracing::instrument(skip(pack_files))]
+pub async fn instance_other_versions(
+    instance_id: &str,
+    pack_files: Vec<String>,
+) -> crate::Result<Vec<String>> {
+    let root = crate::api::instance::get_full_path(instance_id).await?;
+    tokio::task::spawn_blocking(move || find_other_versions(&root, &pack_files))
+        .await
+        .map_err(input_error)?
+}
+
 #[tracing::instrument]
 pub async fn remove_instance_mod_files(
     instance_id: &str,
@@ -406,4 +483,45 @@ pub async fn remove_instance_mod_files(
         }
     }
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::io::Write;
+
+    fn jar(root: &Path, name: &str, metadata: Option<&str>) {
+        let file = std::fs::File::create(root.join("mods").join(name)).unwrap();
+        let mut zip = zip::ZipWriter::new(file);
+        let options = zip::write::SimpleFileOptions::default();
+        zip.start_file("a.txt", options).unwrap();
+        if let Some(metadata) = metadata {
+            zip.start_file("fabric.mod.json", options).unwrap();
+            zip.write_all(metadata.as_bytes()).unwrap();
+        }
+        zip.finish().unwrap();
+    }
+
+    #[test]
+    fn finds_only_other_versions_of_pack_mods() {
+        let dir = tempfile::tempdir().unwrap();
+        let root = dir.path();
+        std::fs::create_dir_all(root.join("mods/update")).unwrap();
+        jar(root, "Lib-2.jar", Some(r#"{"id":"lib"}"#));
+        jar(
+            root,
+            "lib-1.5.jar",
+            Some("{\"id\":\"lib\",\"description\":\"two\nlines\"}"),
+        );
+        jar(root, "lib-1.jar.disabled", Some(r#"{"id":"lib"}"#));
+        jar(root, "mine.jar", Some(r#"{"id":"mine"}"#));
+        jar(root, "plain.jar", None);
+        std::fs::write(root.join("mods/broken.jar"), b"not a zip").unwrap();
+
+        let pack = vec!["mods/lib-2.jar".to_string()];
+        assert_eq!(
+            find_other_versions(root, &pack).unwrap(),
+            vec!["mods/lib-1.5.jar".to_string()]
+        );
+    }
 }
