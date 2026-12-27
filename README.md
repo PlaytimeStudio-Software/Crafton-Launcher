@@ -1,6 +1,6 @@
 # Crafton Launcher
 
-A Minecraft launcher for Windows built for the Workshop SMP server. It manages instances, installs mods, modpacks, resource packs, shaders and data packs, and launches the game with a Microsoft account.
+A Minecraft launcher for Windows and Linux built for the Workshop SMP server. It manages instances, installs mods, modpacks, resource packs, shaders and data packs, and launches the game with a Microsoft account.
 
 ## Features
 
@@ -23,6 +23,22 @@ A Minecraft launcher for Windows built for the Workshop SMP server. It manages i
 | JDK                                                              | 17 or newer                                        |
 | [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/) | WebView2 on Windows                                |
 
+## Linux installation
+
+Download the package for your distribution from the latest [Crafton Launcher release](https://github.com/PlaytimeStudio-Software/Crafton-Launcher/releases/latest), then install it from the folder you saved it in.
+
+Fedora and other RPM-based distributions:
+
+```bash
+sudo dnf install ./Crafton-Launcher-*.x86_64.rpm
+```
+
+Debian, Ubuntu and other DEB-based distributions:
+
+```bash
+sudo apt install ./Crafton-Launcher_*_amd64.deb
+```
+
 ## Development
 
 ```bash
@@ -41,7 +57,7 @@ Raise `version` in `apps/app-frontend/package.json`, then run:
 python scripts/release-launcher.py --notes "What changed"
 ```
 
-This builds the signed installer and publishes it to this repository's releases, where installed launchers pick it up automatically. Signing needs the private key at `%USERPROFILE%\.tauri\crafton-launcher.key`, which is not stored in this repository.
+This builds the signed Windows installer and the Linux `.deb` and `.rpm` packages and publishes them to this repository's releases. All of them receive in-app updates. Signing needs the private key at `%USERPROFILE%\.tauri\crafton-launcher.key`, which is not stored in this repository.
 
 ## Workshop SMP modpack
 
